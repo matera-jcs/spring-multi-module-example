@@ -12,22 +12,22 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/greetings")
+@RequestMapping("/api/modulo-c")
 @Validated
 public class ModuloCController {
 
-    private final ModuloBService greetingService;
+    private final ModuloBService moduloBService;
 
-    public ModuloCController(ModuloBService greetingService) {
-        this.greetingService = greetingService;
+    public ModuloCController(ModuloBService moduloBService) {
+        this.moduloBService = moduloBService;
     }
 
     // Allow-list validation of user input (no injection / XSS payloads reach the service)
     @GetMapping
-    public ModuloBResult greet(@RequestParam
+    public ModuloBResult process(@RequestParam
                           @NotBlank
                           @Size(max = 50)
                           @Pattern(regexp = "^[\\p{L} .'-]+$") String name) {
-        return greetingService.greet(name);
+        return moduloBService.process(name);
     }
 }

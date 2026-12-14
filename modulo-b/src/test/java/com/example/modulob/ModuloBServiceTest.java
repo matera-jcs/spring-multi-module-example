@@ -17,12 +17,12 @@ class ModuloBServiceTest {
             new ModuloBService(new ModuloBProperties("Olá"), new ModuloAJsonSupport(mapper));
 
     @Test
-    void buildsGreetingMessage() {
-        assertThat(service.greet("Maria").message()).isEqualTo("Olá, Maria!");
+    void buildsMessage() {
+        assertThat(service.process("Maria").message()).isEqualTo("Olá, Maria!");
     }
 
     @Test
-    void rendersGreetingAsJson() {
-        assertThat(service.greetAsJson("Maria")).contains("\"message\":\"Olá, Maria!\"");
+    void rendersResultAsJson() {
+        assertThat(service.describeAsJson("Maria")).contains("\"message\":\"Olá, Maria!\"");
     }
 }

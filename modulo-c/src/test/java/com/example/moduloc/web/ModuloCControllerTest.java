@@ -25,14 +25,14 @@ class ModuloCControllerTest {
     MockMvc mockMvc;
 
     @MockBean // removed in Spring Boot 4 -> @MockitoBean (org.springframework.test.context.bean.override.mockito)
-    ModuloBService greetingService;
+    ModuloBService moduloBService;
 
     @Test
-    void returnsGreeting() throws Exception {
-        given(greetingService.greet("Maria"))
+    void returnsResult() throws Exception {
+        given(moduloBService.process("Maria"))
                 .willReturn(new ModuloBResult("Hello, Maria!", Instant.parse("2026-01-01T00:00:00Z")));
 
-        mockMvc.perform(get("/api/greetings").param("name", "Maria"))
+        mockMvc.perform(get("/api/modulo-c").param("name", "Maria"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.message").value("Hello, Maria!"))
                 .andExpect(header().string("X-Frame-Options", "DENY"))
@@ -41,7 +41,7 @@ class ModuloCControllerTest {
 
     @Test
     void rejectsMaliciousInputWithGenericError() throws Exception {
-        mockMvc.perform(get("/api/greetings").param("name", "<script>alert(1)</script>"))
+        mockMvc.perform(get("/api/modulo-c").param("name", "<script>alert(1)</script>"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.detail").value("Invalid request"));
     }

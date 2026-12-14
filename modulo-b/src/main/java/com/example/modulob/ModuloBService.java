@@ -20,11 +20,11 @@ public class ModuloBService {
         this.clock = Clock.systemUTC();
     }
 
-    public ModuloBResult greet(String name) {
+    public ModuloBResult process(String name) {
         return new ModuloBResult(properties.prefix() + ", " + name + "!", Instant.now(clock));
     }
 
-    public String greetAsJson(String name) {
-        return jsonSupport.toJson(greet(name));
+    public String describeAsJson(String name) {
+        return jsonSupport.toJson(process(name));
     }
 }

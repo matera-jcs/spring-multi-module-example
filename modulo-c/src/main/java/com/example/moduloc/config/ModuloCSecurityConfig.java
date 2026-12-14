@@ -23,7 +23,7 @@ public class ModuloCSecurityConfig {
     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers(HttpMethod.GET, "/api/greetings", "/v3/api-docs/**",
+                .requestMatchers(HttpMethod.GET, "/api/modulo-c", "/v3/api-docs/**",
                         "/swagger-ui/**", "/swagger-ui.html").permitAll()
                 .anyRequest().denyAll())
             .cors(Customizer.withDefaults())

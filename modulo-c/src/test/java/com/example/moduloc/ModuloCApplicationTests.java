@@ -14,8 +14,8 @@ class ModuloCApplicationTests {
     TestRestTemplate rest;
 
     @Test
-    void greetsEndToEndAcrossModules() {
-        var response = rest.getForEntity("/api/greetings?name=Jean", String.class);
+    void worksEndToEndAcrossModules() {
+        var response = rest.getForEntity("/api/modulo-c?name=Jean", String.class);
         assertThat(response.getStatusCode().is2xxSuccessful()).isTrue();
         assertThat(response.getBody()).contains("Hello, Jean!");
     }
