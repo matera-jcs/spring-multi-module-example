@@ -1,0 +1,13 @@
+greeting:
+  prefix: Hello
+
+server:
+  error:
+    include-stacktrace: never
+    include-message: never
+    include-binding-errors: never
+
+spring:
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
