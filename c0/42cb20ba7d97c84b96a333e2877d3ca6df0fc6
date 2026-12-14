@@ -1,0 +1,54 @@
+modulo-c/src/main/java/com/example/moduloc/web/ModuloCController.java
+  s_94810c89419c6b::t_0093e8e40c73bb 1-33
+modulo-c/src/test/java/com/example/moduloc/web/ModuloCControllerTest.java
+  s_94810c89419c6b::t_0093e8e40c73bb 1-48
+pom.xml
+  s_94810c89419c6b::t_bccb755be41adc 1-20,24-35,37-40,42-51
+  s_94810c89419c6b::t_0093e8e40c73bb 21-23,36,41
+modulo-a/src/test/java/com/example/moduloa/ModuloAJsonSupportTest.java
+  s_94810c89419c6b::t_0093e8e40c73bb 1-17
+modulo-b/src/main/java/com/example/modulob/ModuloBResult.java
+  s_94810c89419c6b::t_0093e8e40c73bb 1-6
+modulo-b/src/test/java/com/example/modulob/ModuloBServiceTest.java
+  s_94810c89419c6b::t_0093e8e40c73bb 1-28
+modulo-c/pom.xml
+  s_94810c89419c6b::t_0093e8e40c73bb 1-53
+.gitignore
+  s_94810c89419c6b::t_bccb755be41adc 1-4
+modulo-c/src/main/java/com/example/moduloc/ModuloCApplication.java
+  s_94810c89419c6b::t_0093e8e40c73bb 1-13
+modulo-b/src/main/java/com/example/modulob/ModuloBProperties.java
+  s_94810c89419c6b::t_0093e8e40c73bb 1-17
+modulo-c/src/test/java/com/example/moduloc/ModuloCApplicationTests.java
+  s_94810c89419c6b::t_0093e8e40c73bb 1-27
+modulo-a/src/main/java/com/example/moduloa/ModuloAJsonSupport.java
+  s_94810c89419c6b::t_0093e8e40c73bb 1-30
+modulo-b/pom.xml
+  s_94810c89419c6b::t_0093e8e40c73bb 1-30
+modulo-c/src/main/java/com/example/moduloc/web/ModuloCExceptionHandler.java
+  s_94810c89419c6b::t_0093e8e40c73bb 1-28
+modulo-c/src/main/java/com/example/moduloc/config/ModuloCSecurityConfig.java
+  s_94810c89419c6b::t_0093e8e40c73bb 1-59
+modulo-a/pom.xml
+  s_94810c89419c6b::t_0093e8e40c73bb 1-27
+modulo-b/src/main/java/com/example/modulob/ModuloBService.java
+  s_94810c89419c6b::t_0093e8e40c73bb 1-30
+modulo-c/src/main/resources/application.yml
+  s_94810c89419c6b::t_b39b346ecc3573 1-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c042cb20ba7d97c84b96a333e2877d3ca6df0fc6",
+  "prompts": {},
+  "sessions": {
+    "s_94810c89419c6b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7380161f-df4a-4e47-ad89-12df55c3b094",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "jean.santolin <jean.santolin@matera.com>"
+    }
+  }
+}
