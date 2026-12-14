@@ -1,0 +1,161 @@
+.claude/skills/spring-upgrade-v2/README.md
+  s_c4025ea2ce9145::t_cc3e03cbca50a7 1-664
+.claude/skills/spring-upgrade-v2/SKILL.md
+  s_c4025ea2ce9145::t_1b3ee275463b8e 1-175
+.claude/skills/spring-upgrade-v2/prompts/workflow-executor.prompt.md
+  s_c4025ea2ce9145::t_d91f5718d56d9a 1-140
+.claude/skills/spring-upgrade-v2/references/spring-compatibility.md
+  s_b96f083ab23d1d::t_9f3b57810718fd 1-27
+.claude/skills/spring-upgrade-v2/references/springboot/Spring-Boot-1.1-Release-Notes.asciidoc
+  s_b96f083ab23d1d::t_f7bc05e25d0b31 1-105
+.claude/skills/spring-upgrade-v2/references/springboot/Spring-Boot-1.2-Release-Notes.asciidoc
+  s_b96f083ab23d1d::t_9c67b31676b58c 1-199
+.claude/skills/spring-upgrade-v2/references/springboot/Spring-Boot-1.3-Release-Notes.asciidoc
+  s_b96f083ab23d1d::t_1b70b449b5a4ad 1-464
+.claude/skills/spring-upgrade-v2/references/springboot/Spring-Boot-1.4-Release-Notes.asciidoc
+  s_b96f083ab23d1d::t_ec76607fad7401 1-824
+.claude/skills/spring-upgrade-v2/references/springboot/Spring-Boot-1.5-Release-Notes.asciidoc
+  s_b96f083ab23d1d::t_271196f4dbeabb 1-240
+.claude/skills/spring-upgrade-v2/references/springboot/Spring-Boot-2.0-Migration-Guide.asciidoc
+  s_b96f083ab23d1d::t_f6ac9874df211c 1-718
+.claude/skills/spring-upgrade-v2/references/springboot/Spring-Boot-2.0-Release-Notes.asciidoc
+  s_b96f083ab23d1d::t_f3d40f4299fcf8 1-343
+.claude/skills/spring-upgrade-v2/references/springboot/Spring-Boot-2.1-Release-Notes.asciidoc
+  s_b96f083ab23d1d::t_53547220fe3333 1-484
+.claude/skills/spring-upgrade-v2/references/springboot/Spring-Boot-2.2-Release-Notes.asciidoc
+  s_b96f083ab23d1d::t_20aeee6ce12672 1-552
+.claude/skills/spring-upgrade-v2/references/springboot/Spring-Boot-2.3-Release-Notes.asciidoc
+  s_b96f083ab23d1d::t_e3991f991d084d 1-489
+.claude/skills/spring-upgrade-v2/references/springboot/Spring-Boot-2.4-Release-Notes.asciidoc
+  s_b96f083ab23d1d::t_b0588ff6f8b90f 1-617
+.claude/skills/spring-upgrade-v2/references/springboot/Spring-Boot-2.5-Release-Notes.asciidoc
+  s_b96f083ab23d1d::t_0837e6185d89f9 1-368
+.claude/skills/spring-upgrade-v2/references/springboot/Spring-Boot-2.6-Release-Notes.asciidoc
+  s_b96f083ab23d1d::t_d372bf919f6ca7 1-521
+.claude/skills/spring-upgrade-v2/references/springboot/Spring-Boot-2.7-Release-Notes.asciidoc
+  s_b96f083ab23d1d::t_05e6e9260d40bd 1-452
+.claude/skills/spring-upgrade-v2/references/springboot/Spring-Boot-3.0-Migration-Guide.asciidoc
+  s_b96f083ab23d1d::t_1abe1bd707551a 1-695
+.claude/skills/spring-upgrade-v2/references/springboot/Spring-Boot-3.0-Release-Notes.asciidoc
+  s_b96f083ab23d1d::t_5936056c242953 1-278
+.claude/skills/spring-upgrade-v2/references/springboot/Spring-Boot-3.1-Release-Notes.asciidoc
+  s_b96f083ab23d1d::t_554501c0e8b171 1-329
+.claude/skills/spring-upgrade-v2/references/springboot/Spring-Boot-3.2-Release-Notes.asciidoc
+  s_b96f083ab23d1d::t_901c9a5630a4ae 1-568
+.claude/skills/spring-upgrade-v2/references/springboot/Spring-Boot-3.3-Release-Notes.asciidoc
+  s_b96f083ab23d1d::t_45447c43cea8bb 1-309
+.claude/skills/spring-upgrade-v2/references/springboot/Spring-Boot-3.4-Release-Notes.asciidoc
+  s_b96f083ab23d1d::t_66414bafb6e247 1-603
+.claude/skills/spring-upgrade-v2/references/springboot/Spring-Boot-3.5-Release-Notes.asciidoc
+  s_b96f083ab23d1d::t_f4abcfaaf4a499 1-639
+.claude/skills/spring-upgrade-v2/references/springboot/Spring-Boot-4.0-Migration-Guide.asciidoc
+  s_b96f083ab23d1d::t_0a5fc976793a79 1-1508
+.claude/skills/spring-upgrade-v2/references/springboot/Spring-Boot-4.0-Release-Notes.asciidoc
+  s_b96f083ab23d1d::t_046c2505c5e524 1-278
+.claude/skills/spring-upgrade-v2/references/springboot/Spring-Boot-4.1-Release-Notes.asciidoc
+  s_b96f083ab23d1d::t_af0691040a751f 1-481
+.claude/skills/spring-upgrade-v2/references/springboot/Spring-Boot-4.2-Release-Notes.asciidoc
+  s_b96f083ab23d1d::t_7a2b2c5ea35985 1-527
+.claude/skills/spring-upgrade-v2/references/springboot/Spring-Boot-Config-Data-Migration-Guide.asciidoc
+  s_b96f083ab23d1d::t_4790d154cdb376 1-287
+.claude/skills/spring-upgrade-v2/references/springboot/Spring-Boot-Older-Release-Notes.asciidoc
+  s_b96f083ab23d1d::t_747ff62b714d5b 1-21
+.claude/skills/spring-upgrade-v2/references/springframework/Spring-Framework-5.0-Release-Notes.md
+  s_b96f083ab23d1d::t_224c891c4e85c1 1-192
+.claude/skills/spring-upgrade-v2/references/springframework/Spring-Framework-5.1-Release-Notes.md
+  s_b96f083ab23d1d::t_cafedad7757ebb 1-164
+.claude/skills/spring-upgrade-v2/references/springframework/Spring-Framework-5.2-Release-Notes.md
+  s_b96f083ab23d1d::t_a63b829c93c6ef 1-146
+.claude/skills/spring-upgrade-v2/references/springframework/Spring-Framework-5.3-Release-Notes.md
+  s_b96f083ab23d1d::t_ab82605e2376f8 1-199
+.claude/skills/spring-upgrade-v2/references/springframework/Spring-Framework-6.0-Release-Notes.md
+  s_b96f083ab23d1d::t_f8c10a159f064a 1-173
+.claude/skills/spring-upgrade-v2/references/springframework/Spring-Framework-6.1-Release-Notes.md
+  s_b96f083ab23d1d::t_43cef99e014286 1-267
+.claude/skills/spring-upgrade-v2/references/springframework/Spring-Framework-6.2-Release-Notes.md
+  s_b96f083ab23d1d::t_4fd87bb9f7b0da 1-293
+.claude/skills/spring-upgrade-v2/references/springframework/Spring-Framework-7.0-Release-Notes.md
+  s_b96f083ab23d1d::t_a9dd33d056d855 1-336
+.claude/skills/spring-upgrade-v2/references/springframework/Spring-Framework-7.1-Release-Notes.md
+  s_b96f083ab23d1d::t_38732d0810fe92 1-242
+.claude/skills/spring-upgrade-v2/references/springframework/Spring-Framework-Older-Release-Notes.md
+  s_b96f083ab23d1d::t_c9c881a6ae6d92 1-12
+.claude/skills/spring-upgrade-v2/references/springframework/Upgrading-to-Spring-Framework-3.x.md
+  s_b96f083ab23d1d::t_e941f6ac27523b 1-9
+.claude/skills/spring-upgrade-v2/references/springframework/Upgrading-to-Spring-Framework-4.x.md
+  s_b96f083ab23d1d::t_a5c0fdb367e623 1-164
+.claude/skills/spring-upgrade-v2/references/springframework/Upgrading-to-Spring-Framework-5.x.md
+  s_b96f083ab23d1d::t_c77a43edd72b4f 1-22
+.claude/skills/spring-upgrade-v2/references/springframework/Upgrading-to-Spring-Framework-6.x.md
+  s_b96f083ab23d1d::t_3b8f9da97d146d 1-13
+.claude/skills/spring-upgrade-v2/scripts/build-module-execution-plan.py
+  s_a4dcd0bd1fba33::t_469085d1b22607 1-137
+.claude/skills/spring-upgrade-v2/scripts/discover-module-hierarchy-graph.py
+  s_a4dcd0bd1fba33::t_d3c3203d801e68 1-827
+.claude/skills/spring-upgrade-v2/scripts/extract-effective-spring-bom-deps.py
+  s_f3a0808e4066d6::t_8512246d4ac8ad 1-143
+.claude/skills/spring-upgrade-v2/scripts/nexus-classify-deps.py
+  s_327746f170d80c::t_17d65f7e5b80aa 1-71
+.claude/skills/spring-upgrade-v2/scripts/nexus-get-dep-versions.py
+  s_327746f170d80c::t_a23a0b2b942001 1-88
+.claude/skills/spring-upgrade-v2/scripts/orchestration-steps-controller.py
+  s_c4025ea2ce9145::t_4175856b8cd294 1-1143
+.claude/skills/spring-upgrade-v2/scripts/search-libs-spring-deps.py
+  s_327746f170d80c::t_e1e81c89592407 1-603
+.claude/skills/spring-upgrade-v2/scripts/update-spring-boot-references.py
+  s_a4dcd0bd1fba33::t_c95a12dd87a504 1-78
+.claude/skills/spring-upgrade-v2/scripts/update-spring-compatibility.py
+  s_a4dcd0bd1fba33::t_8366265dca13e2 1-123
+.claude/skills/spring-upgrade-v2/scripts/update-spring-framework-references.py
+  s_a4dcd0bd1fba33::t_836e8ee73f45bb 1-76
+.claude/skills/spring-upgrade-v2/workflows/orchestration-workflow.md
+  s_c4025ea2ce9145::t_5592f87f5dc787 1-338
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a5ecbedcd27f1d3826fee12d71fc3ce5d1be957b",
+  "prompts": {},
+  "sessions": {
+    "s_327746f170d80c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2d382e90-652d-4c1d-920e-dc9e56c2ca9d",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "jean.santolin <jean.santolin@matera.com>"
+    },
+    "s_a4dcd0bd1fba33": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b9d6f5f4-c8ab-4035-9775-a07abd694f3d",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "jean.santolin <jean.santolin@matera.com>"
+    },
+    "s_b96f083ab23d1d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9c06f450-3785-49e4-8b71-95400ef65380",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "jean.santolin <jean.santolin@matera.com>"
+    },
+    "s_c4025ea2ce9145": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ed461a7c-d371-42b7-9c8f-900f0e267dfe",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "jean.santolin <jean.santolin@matera.com>"
+    },
+    "s_f3a0808e4066d6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "95029cae-da87-4b65-bd09-540c6f617543",
+        "model": "unknown"
+      },
+      "human_author": "jean.santolin <jean.santolin@matera.com>"
+    }
+  }
+}
