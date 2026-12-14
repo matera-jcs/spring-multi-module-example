@@ -1,0 +1,36 @@
+modulo-c/src/test/java/com/example/moduloc/ModuloCApplicationTests.java
+  s_94810c89419c6b::t_37a7d090fed9ce 17-18
+modulo-c/src/test/java/com/example/moduloc/web/ModuloCControllerTest.java
+  s_94810c89419c6b::t_a9a92aaf2a8064 28,32
+  s_94810c89419c6b::t_37a7d090fed9ce 31,35,44
+modulo-b/src/main/java/com/example/modulob/ModuloBService.java
+  s_94810c89419c6b::t_37a7d090fed9ce 23,27-28
+modulo-c/src/main/java/com/example/moduloc/web/ModuloCController.java
+  s_94810c89419c6b::t_37a7d090fed9ce 15,27
+  s_94810c89419c6b::t_a9a92aaf2a8064 19,21-22,31
+modulo-c/src/main/resources/application.yml
+  s_94810c89419c6b::t_37a7d090fed9ce 1
+modulo-b/src/main/java/com/example/modulob/ModuloBProperties.java
+  s_94810c89419c6b::t_37a7d090fed9ce 9
+  s_94810c89419c6b::t_a9a92aaf2a8064 7
+modulo-b/src/test/java/com/example/modulob/ModuloBServiceTest.java
+  s_94810c89419c6b::t_37a7d090fed9ce 20-21,25-26
+modulo-c/src/main/java/com/example/moduloc/config/ModuloCSecurityConfig.java
+  s_94810c89419c6b::t_37a7d090fed9ce 26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2704d0afaa71126339f395cb7bfac3cde7ec7335",
+  "prompts": {},
+  "sessions": {
+    "s_94810c89419c6b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7380161f-df4a-4e47-ad89-12df55c3b094",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "jean.santolin <jean.santolin@matera.com>"
+    }
+  }
+}
