@@ -1,0 +1,527 @@
+:boot-docs: https://docs.spring.io/spring-boot/4.2
+:framework-docs: https://docs.spring.io/spring-framework/reference/7.1
+:framework-api-docs: https://docs.spring.io/spring-framework/docs/7.1/javadoc-api/org/springframework
+
+
+
+= Spring Boot 4.2.0 Release Notes
+
+
+
+== Upgrading from Spring Boot 4.1
+
+
+
+=== Deprecations from Spring Boot 4.0
+Classes, methods and properties that were deprecated in Spring Boot 4.0 have been removed in this release.
+Please ensure that you aren't calling deprecated methods before upgrading.
+
+
+
+=== Deprecation of (Test)RestTemplate Support
+With Spring Framework 7.1 deprecating `RestTemplate` for removal, Spring Boot's supporting infrastructure has been deprecated as well, in favor of `RestClient`:
+
+- `RestTemplateAutoConfiguration` and `RestTemplateObservationAutoConfiguration`.
+- `RestTemplateBuilder`, `RestTemplateBuilderConfigurer`, and `RestTemplateBuilderClientHttpRequestInitializer`.
+- `RestTemplateCustomizer`, `RestTemplateRequestCustomizer`, and `ObservationRestTemplateCustomizer`.
+- `MockRestServiceServerAutoConfiguration`, `MockServerRestTemplateCustomizer`, and `RootUriRequestExpectationManager` (in `spring-boot-restclient-test`).
+
+Applications that build a `RestTemplate` using the auto-configured `RestTemplateBuilder` should migrate to `RestClient.Builder` instead.
+Customizations applied through a `RestTemplateCustomizer` bean have an equivalent using `RestClientCustomizer`, and tests relying on `@RestClientTest` with `MockRestServiceServer` should configure a `RestClient.Builder` rather than a `RestTemplateBuilder`.
+
+The reference documentation section on "Calling REST Services with RestClient and WebClient" no longer covers `RestTemplate`.
+
+For tests, `TestRestTemplate` is deprecated as well.
+There are several options for replacements, but `RestTestClient` is an obvious choice.
+You can annotate your test class with `@AutoConfigureRestTestClient` and get a `RestTestClient` injected that uses a mock transport or issues requests against a live server, depending on the type of test.
+The API is very similar to `RestClient` and has built-in assertions.
+
+You can learn more in the {framework-docs}/testing/resttestclient.html[Spring Framework reference documentation about `RestTestClient`].
+
+
+
+=== Deprecated Apache Pulsar Support
+Spring for Apache Pulsar https://spring.io/blog/2026/11/10/spring-pulsar-new-home-asf[has moved to the Apache Software Foundation] and is now named "Apache Pulsar support for Spring".
+Spring for Apache Pulsar 2.0.8 is its final release under the Spring umbrella.
+As a result, Spring Boot's Apache Pulsar support, including `spring-boot-starter-pulsar`, has been deprecated.
+
+Please follow https://pulsar.apache.org/pulsar-spring/reference/migration.html[the official migration guide] to move to the starter provided by the new project.
+
+
+
+=== AMQP 0.9 Support Moved
+With the introduction of AMQP 1.0 support, the existing RabbitMQ support (AMQP 0.9) has been renamed:
+
+- The `spring-boot-amqp` module is now `spring-boot-rabbitmq`.
+- Classes have moved from `org.springframework.boot.amqp` to `org.springframework.boot.rabbitmq`.
+- `spring-boot-starter-amqp` and `spring-boot-starter-amqp-test` now provide generic AMQP 1.0 support.
+
+`+spring.rabbitmq.*+` properties are unchanged.
+If you're using `spring-boot-starter-amqp`, choose one of the following when upgrading:
+
+. Stay on AMQP 0.9 support, which requires migrating from `spring-boot-starter-amqp` to `spring-boot-starter-rabbitmq`.
+. Use RabbitMQ's AMQP 1.0 support, which requires migrating from `spring-boot-starter-amqp` to `spring-boot-starter-amqp-rabbitmq`.
+. Use generic AMQP 1.0 support, provided by `spring-boot-starter-amqp`.
+
+
+
+=== Forwarded Headers
+Forwarded header configuration properties have been unified beneath `server.request.header.forwarded`.
+`server.forward-headers-strategy` has been deprecated in favor of `server.request.header.forwarded.strategy`.
+Its values are `web-server` (formerly `native`), `framework`, and `none`.
+Setting both properties will fail startup.
+
+As of Spring Framework 7.1, `ForwardedHeaderFilter` and `ForwardedHeaderTransformer` https://github.com/spring-projects/spring-framework/issues/37072#issuecomment-5103802394[require you to choose] between the standard `+"Forwarded"+` header and the `+"X-Forwarded-*"+` headers.
+Spring Boot uses `+"X-Forwarded-*"+` headers by default.
+To use the `+"Forwarded"+` header, as defined by RFC 7239, set `server.request.header.forwarded.naming` to `rfc-7239`.
+
+The `+"X-Forwarded-Prefix"+` header is now ignored by default, whichever strategy is used.
+If your proxy sets it and you rely on it, set `server.request.header.forwarded.use-prefix` to `true`:
+
+[source,yaml]
+----
+server:
+  request:
+    header:
+      forwarded:
+        strategy: web-server
+        use-prefix: true
+----
+
+Startup fails if the web server can't support the configuration:
+
+- Tomcat supports neither `rfc-7239` nor `use-prefix`.
+- Jetty doesn't support `use-prefix`.
+
+In those cases, use the `framework` strategy.
+See {boot-docs}/how-to/webserver.html#howto.webserver.use-behind-a-proxy-server[Running Behind a Front-end Proxy Server] for more information.
+
+
+
+=== Tomcat Properties
+
+
+
+==== Servlet-specific Properties
+Servlet-specific Tomcat configuration properties have moved beneath `server.tomcat.servlet`.
+The affected properties are:
+
+- `server.tomcat.additional-tld-skip-patterns`
+- `server.tomcat.redirect-context-root`
+- `server.tomcat.use-relative-redirects`
+
+The replacement properties are:
+
+- `server.tomcat.servlet.additional-tld-skip-patterns`
+- `server.tomcat.servlet.redirect-context-root`
+- `server.tomcat.servlet.use-relative-redirects`
+
+
+
+==== Use Relative Redirects
+`server.tomcat.servlet.use-relative-redirects` (and its deprecated predecessor `server.tomcat.use-relative-redirects`) now defaults to `true`.
+This aligns the property's default with Tomcat's default.
+To restore the old behavior, set `server.tomcat.servlet.use-relative-redirects` to `false`.
+
+
+
+=== Buildpacks
+
+
+==== Default Buildpacks Builder Changed to Ubuntu Resolute
+The default builder used by the Maven and Gradle plugins to build OCI images is now `paketobuildpacks/ubuntu-resolute-builder`, replacing `paketobuildpacks/builder-noble-java-tiny`.
+Images are now based on Ubuntu 26.04 instead of 24.04.
+
+When `builder` is not configured, the run image defaults to `paketobuildpacks/ubuntu-resolute-run-tiny:latest`, which, like before, does not include a shell.
+When `builder` is configured, the run image from the builder metadata is used, which is `paketobuildpacks/ubuntu-resolute-run:latest` and includes a shell.
+
+The run image is no longer pinned to a specific version by the builder.
+If you need reproducible images, set both `builder` and `runImage` to specific versions.
+
+To keep using the previous builder, set `builder` to `paketobuildpacks/builder-noble-java-tiny`.
+
+
+
+==== Incompatibility with Spring Cloud Bindings
+The https://github.com/paketo-buildpacks/spring-boot[Paketo Spring Boot buildpack] automatically configures the use of Spring Cloud Bindings, https://github.com/spring-cloud/spring-cloud-bindings/issues/116[which is not compatible with Spring Boot 4.2].
+This causes a startup failure as the `org.springframework.boot.env.EnvironmentPostProcessor` class cannot be found.
+Until this is addressed in Spring Cloud Bindings or in the https://github.com/paketo-buildpacks/spring-boot/issues/690[Paketo Spring Boot buildpack], disable the bindings by setting the `BP_SPRING_CLOUD_BINDINGS_DISABLED` environment variable to `true` when building the image.
+
+
+
+=== Embedded LDAP Server
+
+
+
+==== SSL Bundle Required
+Setting `spring.ldap.embedded.ssl.enabled` to `true` without also setting `spring.ldap.embedded.ssl.bundle` used to start a plain LDAP listener, without an error or a log message.
+An SSL bundle is now required when SSL is enabled.
+
+
+
+==== Client Configuration
+Everything that describes a connection to the embedded server is now taken from the `spring.ldap.embedded` properties, as only the server can determine what a connection to it looks like.
+While an embedded server is used, these `spring.ldap` properties are ignored:
+
+* `spring.ldap.urls`, in favor of the port and scheme the server is listening on
+* `spring.ldap.username` and `spring.ldap.password`, in favor of `spring.ldap.embedded.credential.username` and `spring.ldap.embedded.credential.password`, as those are the only credentials the in-memory server accepts
+* `spring.ldap.ssl.enabled` and `spring.ldap.ssl.bundle`, in favor of `spring.ldap.embedded.ssl.bundle`
+
+A `spring.ldap` configuration meant for a production server therefore no longer has to be unset for a test to run against the embedded server.
+To configure the client differently, define your own `LdapConnectionDetails` bean.
+
+Because `+spring.ldap.base-environment.*+` now applies while the embedded server is used, a `java.naming.ldap.factory.socket` entry set there would be replaced by the socket factory of the SSL bundle.
+The application fails to start instead of using either silently.
+Use an SSL bundle or your own socket factory, not both.
+
+
+
+=== Redis Database Applied to Master/Replica Connections
+Previously, the database configured with `spring.data.redis.database` (or in `spring.data.redis.url`) was silently ignored when `spring.data.redis.masterreplica.nodes` was set, and the connection factory always used database 0.
+The configured database is now applied to master/replica connections, as it already was for standalone and Sentinel setups.
+
+You may be impacted if you set a database together with master/replica nodes, as your application will now read from and write to that database instead of database 0.
+If you were relying on database 0, remove the `spring.data.redis.database` property (or the database segment of `spring.data.redis.url`), or set it to `0` explicitly.
+
+
+
+=== WebFlux Multipart Limits
+Aligning with Spring Framework 7.1, WebFlux multipart requests are now limited by default:
+
+* `spring.webflux.multipart.max-disk-usage-per-part` defaults to `1MB`, previously unlimited.
+* `spring.webflux.multipart.max-parts` defaults to `50`, previously unlimited.
+
+Requests that exceed these limits now fail.
+If your application accepts larger uploads or more parts, raise the limits, or set them to `-1` to remove them.
+
+
+
+=== Unsupported SSL Bundle Options Fail Startup
+SSL bundle `options.ciphers` and `options.enabled-protocols` were silently ignored by components that cannot apply them.
+The application now fails to start if an SSL bundle with options is used by:
+
+* gRPC clients and servers
+* the LDAP client and the embedded LDAP server
+* OTLP tracing and logging exporters
+
+This is consistent with MongoDB and Couchbase.
+If you're impacted, remove the options from the bundle, or use a separate bundle without options for these components.
+
+
+
+=== Harmonization of Sets and Maps in Configuration Properties
+Configuration properties that are shipped by Spring Boot now use the same implementation as the binder for consistency.
+Binding to those types now keeps the order specified in the configuration file consistently.
+
+You may be impacted if you were relying on the order by reading the raw Set or Map.
+
+
+
+=== Janino
+Following Logback removing support for Janino, Spring Boot's dependency management for Janino has been removed.
+If you are using Janino for another purpose, update your application's build to manage its version.
+
+
+
+=== Micrometer
+A number of conventions have been deprecated:
+
+* `JvmMemoryMeterConventions` in favor of `JvmMemoryUsedMeterConvention`, `JvmMemoryCommittedMeterConvention`, and `JvmMemoryMaxMeterConvention`.
+* `JvmThreadMeterConventions` in favor of `JvmThreadCountMeterConvention`.
+* `JvmClassLoadingMeterConventions` in favor of `JvmClassCountMeterConvention`, `JvmClassLoadedMeterConvention` and `JvmClassUnloadedMeterConvention`.
+* `JvmCpuMeterConventions` in favor of `JvmCpuTimeMeterConvention`, `JvmCpuCountMeterConvention`, and `JvmCpuLoadMeterConvention`.
+
+Spring Boot still handles the deprecated conventions but will fail fast if both a deprecated convention and at least one of its replacement exists.
+
+`management.metrics.observations.ignored-meters` has been removed and `LongTaskTimer` is not configured by default anymore.
+If you want to keep the behavior of a `LongTaskTimer` being created by the auto-configured `DefaultMeterObservationHandler` for active Observations, set the `management.metrics.observations.include-active-long-task-timer` property to true.
+
+Tests that use `spring-boot-micrometer-metrics-test` no longer add their `MeterRegistry` beans to Micrometer's global registry by default, preventing meter registries from pinning cached application contexts between tests.
+Use `@AutoConfigureMetrics(useGlobalRegistry = true)` or set `management.metrics.use-global-registry=true` explicitly to opt back in.
+
+
+
+== New and Noteworthy
+TIP: Check link:Spring-Boot-4.2-Configuration-Changelog[the configuration changelog] for a complete overview of the changes in configuration.
+
+
+
+=== AMQP 1.0 Support
+Support for AMQP 1.0 has been added:
+
+. Generic support using Qpid ProtonJ2, suitable to connect to any AMQP 1.0-compliant broker, using `spring-boot-starter-amqp`.
+Check the https://docs.spring.io/spring-amqp/reference/amqp10-client.html[Spring AMQP reference guide] for more details.
+. https://docs.spring.io/spring-amqp/reference/rabbitmq-amqp-client.html[RabbitMQ AMQP 1.0 Support] that has more features tailored for RabbitMQ, using `spring-boot-starter-amqp-rabbitmq`.
+
+The RabbitMQ AMQP 1.0 support is configured using `+spring.amqp.rabbitmq.*+` properties:
+
+* `spring.amqp.rabbitmq.username` and `spring.amqp.rabbitmq.password` have no default.
+  Without credentials, the client authenticates anonymously.
+  The same applies to the RabbitMQ Docker Compose integration when `RABBITMQ_DEFAULT_USER` and `RABBITMQ_DEFAULT_PASS` are not set.
+* The port defaults to `5671` when `spring.amqp.rabbitmq.ssl.bundle` is set.
+* The health indicator key is `amqprabbit`, so that it can co-exist with the AMQP 0.9 `rabbit` health indicator.
+  Use `management.health.amqprabbit.enabled` to disable it.
+
+The existing AMQP 0.9 support is still available, see "AMQP 0.9 Support Moved" above.
+
+
+
+=== Property Placeholders and @DefaultValue
+`@DefaultValue` now supports property placeholders.
+Any placeholders in default values will be resolved as part of the property binding process.
+
+
+
+=== Properties Migrator Fail Support
+The `spring-boot-properties-migrator` now includes a property that can be set to fail the application on errors or warnings.
+See the {boot-docs}/upgrading.html#upgrading.to-feature[updated documentation] for details.
+
+
+
+=== Startup Performance Improvements
+Classes and resources are now looked up directly in the nested jars of an executable jar, instead of opening a URL connection for every nested jar on every lookup.
+This reduces startup time and the memory allocated during startup.
+Reading deflated nested jar entries and resolving cached resources has also been optimized.
+
+Sorting of auto-configuration classes and DevTools restarts are now faster as well.
+
+
+
+=== LDAP Support
+
+
+
+==== SSL Bundle Support for LDAP
+The auto-configured `LdapContextSource` can now connect over LDAPS using an SSL bundle.
+Configure the bundle to use with the `spring.ldap.ssl.bundle` property and an `ldaps://` URL in `spring.ldap.urls`, which is also switched to default to `ldaps://localhost:636` once a bundle is configured.
+If you only need the platform's default trust and key material rather than a bundle, set `spring.ldap.ssl.enabled` to `true` instead.
+
+
+
+==== LDAPS Support for the Embedded LDAP Server
+The auto-configured LDAP client can now connect to the embedded LDAP server over LDAPS.
+Naming an SSL bundle with `spring.ldap.embedded.ssl.bundle` now configures both ends, so an auto-configured `LdapTemplate` or `LdapContextSource` can talk to the server without any client-side configuration:
+
+[source,yaml]
+----
+spring:
+  ldap:
+    base: "dc=spring,dc=io"
+    embedded:
+      base-dn: "dc=spring,dc=io"
+      ssl:
+        bundle: "example"
+----
+
+See the {boot-docs}/reference/data/nosql.html#data.nosql.ldap.ssl[reference documentation] for more details.
+
+
+
+==== Requiring Authentication with Embedded LDAP
+To configure the operation types that require authentication, set `spring.ldap.embedded.authentication-required-operation-types` to one or more of the values enumerated in `com.unboundid.ldap.sdk.OperationType`.
+
+
+
+=== Observability Improvements
+
+
+
+==== Semantic Conventions
+Support for using OpenTelemetry's semantic conventions has been added.
+To opt in, set `management.observations.conventions` to `open-telemetry`.
+OpenTelemetry conventions are limited to those that are stable.
+When using OpenTelemetry's conventions, note that certain properties for customizing meter names and the like, such as `management.observations.http.server.requests.name`, will no longer take effect.
+
+
+
+==== Common OTLP Configuration Fallback
+The OTLP endpoint, headers, and compression can now be configured once under `management.opentelemetry.otlp` and shared across the tracing, logging, and metrics exporters.
+Each signal-specific property still takes precedence when set, and falls back to the common value otherwise:
+
+* `management.opentelemetry.otlp.endpoint` - used when a signal has no endpoint of its own configured, with the OTLP signal path (`/v1/traces`, `/v1/logs`, `/v1/metrics`) appended automatically for HTTP transport.
+* `management.opentelemetry.otlp.headers` - merged with any signal-specific headers, which take precedence on conflicting keys.
+* `management.opentelemetry.otlp.compression` - used when a signal has no compression of its own configured.
+
+
+
+==== Configurable Tracing MDC Keys
+The MDC keys under which Micrometer Tracing puts the trace and span IDs can now be customized:
+
+* `management.tracing.mdc.trace-id-key` - key for the trace ID, `traceId` by default.
+* `management.tracing.mdc.span-id-key` - key for the span ID, `spanId` by default.
+
+Both keys are applied to OpenTelemetry and Brave, and the default correlation ID in the log output follows them automatically, so log correlation keeps working without any further configuration.
+
+
+
+==== Baggage Tag Fields with OpenTelemetry
+With OpenTelemetry, fields listed in `management.tracing.baggage.tag-fields` are now added as tags to spans for baggage that arrived with a request.
+Previously, this only happened when the application itself accessed the baggage through the `Tracer` API.
+
+
+
+=== Custom MessageSources
+A new `ResourceBasedMessageSourceConfigurer` bean, to be used when defining a custom message source, is now auto-configured.
+The `configure` method will apply the `+spring.messages.*+` properties to the given `AbstractResourceBasedMessageSource`.
+
+
+
+=== Dedicated KafkaAdmin for Listener and Template
+Kafka auto-configuration can wire a dedicated `KafkaAdmin` for `KafkaTemplate` or the `MessageListenerContainer` instances created by the factory.
+Dedicated namespaces are available in `spring.kafka.template.admin` and `spring.kafka.listener.admin` respectively.
+
+
+
+=== GraphQL HTTP Methods
+The HTTP methods allowed by the GraphQL HTTP and SSE transports can now be configured using `spring.graphql.http.methods` and `spring.graphql.http.sse.methods`.
+By default, only `POST` is allowed.
+
+HTTP `OPTIONS` requests on the GraphQL endpoint are answered with an `+"Allow"+` header listing the configured methods, so that clients such as GraphiQL can discover them.
+
+
+
+=== Buildpacks
+
+
+
+==== Image-Based Build Cache Support
+Building OCI images using Cloud Native Buildpacks now supports image-based caches for the build cache (`buildCache`).
+This allows cache layers to be published to and restored from a container image registry in addition to local Docker volumes and bind mounts.
+
+You can configure an image cache in the {boot-docs}/gradle-plugin/packaging-oci-image.html[Gradle plugin] or {boot-docs}/maven-plugin/build-image.html[Maven Plugin].
+
+Note that `buildWorkspace` and `launchCache` continue to support local caches (Docker volumes and bind mounts) only.
+
+
+
+==== Run Image Compatibility Check Uses OS Distribution
+The Maven and Gradle plugins no longer compare the deprecated stack IDs of the builder and run image.
+Instead, they compare the OS distribution taken from the `+io.buildpacks.base.distro.*+` labels, falling back to the `+io.buildpacks.stack.distro.*+` labels.
+A warning is logged if the name or version differs, for example when using a `paketobuildpacks/ubuntu-noble-run` run image with the default resolute builder.
+
+
+
+=== Maven Plugin Test Classpath
+The `run` and `start` goals have a new `testClasspath` parameter (`spring-boot.run.testClasspath`), replacing the deprecated `useTestClasspath` flag.
+It accepts the following values:
+
+* `off` (default): the test classpath isn't included.
+* `dependencies`: only dependencies with test scope are included.
+* `all`: test classes and dependencies with test scope are included, so that a main class in `src/test/java` can be run.
+
+
+
+=== Dependency Upgrades
+Spring Boot 4.2.0 moves to new versions of several Spring projects:
+
+* https://github.com/micrometer-metrics/micrometer/releases/tag/v1.18.0[Micrometer 1.18.0]
+* https://github.com/micrometer-metrics/tracing/releases/tag/v1.8.0[Micrometer Tracing 1.8.0]
+* https://github.com/reactor/reactor/releases/tag/2026.0.0[Reactor Bom 2026.0.0]
+* https://github.com/spring-projects/spring-amqp/releases/tag/v4.2.0[Spring AMQP 4.2.0]
+* https://github.com/spring-projects/spring-batch/releases/tag/v6.1.0[Spring Batch 6.1.0]
+* https://github.com/spring-projects/spring-data-bom/releases/tag/2026.1.0[Spring Data 2026.1.0]
+* https://github.com/spring-projects/spring-framework/releases/tag/v7.1.0[Spring Framework 7.1.0]
+* https://github.com/spring-projects/spring-graphql/releases/tag/v2.1.0[Spring GraphQL 2.1.0]
+* https://github.com/spring-projects/spring-hateoas/releases/tag/3.2.0[Spring HATEOAS 3.2.0]
+* https://github.com/spring-projects/spring-integration/releases/tag/v7.2.0[Spring Integration 7.2.0]
+* https://github.com/spring-projects/spring-kafka/releases/tag/v4.2.0[Spring Kafka 4.2.0]
+* https://github.com/spring-projects/spring-ldap/releases/tag/4.2.0[Spring LDAP 4.2.0]
+* https://github.com/spring-projects/spring-restdocs/releases/tag/v4.1.0[Spring REST Docs 4.1.0]
+* https://github.com/spring-projects/spring-security/releases/tag/7.2.0[Spring Security 7.2.0]
+* https://github.com/spring-projects/spring-session/releases/tag/4.2.0[Spring Session 4.2.0]
+* https://github.com/spring-projects/spring-ws/releases/tag/v5.1.0[Spring WS 5.1.0]
+
+Numerous third-party dependencies have also been updated, some of the more noteworthy of which are the following:
+
+* https://activemq.apache.org/components/classic/download/classic-06-03-03[ActiveMQ 6.3.3]
+* https://activemq.apache.org/components/artemis/download/release-notes-2.57.0[Artemis 2.57.0]
+* https://github.com/ben-manes/caffeine/releases/tag/v3.3.1[Caffeine 3.3.1]
+* https://github.com/FasterXML/java-classmate/tree/classmate-1.8.0[Classmate 1.8.0]
+* https://commons.apache.org/proper/commons-codec/changes.html#a1.22.1[Commons Codec 1.22.1]
+* https://commons.apache.org/proper/commons-lang/changes.html#a3.21.0[Commons Lang3 3.21.0]
+* https://commons.apache.org/proper/commons-logging/changes-report.html#a1.4.0[Commons Logging 1.4.0]
+* https://docs.couchbase.com/java-sdk/current/project-docs/sdk-release-notes.html[Couchbase Client 3.13.1]
+* https://www.elastic.co/docs/release-notes/elasticsearch/clients/java[Elasticsearch Client 9.5.6]
+* https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-engine[Flyway 12.11.0]
+* https://github.com/graphql-java/graphql-java/releases/tag/v26.1[GraphQL Java 26.1]
+* Groovy 5.1.3
+* https://github.com/google/gson/releases/tag/gson-parent-2.14.0[Gson 2.14.0]
+* https://github.com/h2database/h2database/releases/tag/version-2.5.252[H2 2.5.252]
+* https://docs.hazelcast.com/hazelcast/5.7/release-notes/releases[Hazelcast 5.7.0]
+* HikariCP 7.1.0
+* https://github.com/HtmlUnit/htmlunit/releases/tag/5.6.0[HtmlUnit 5.6.0]
+* https://github.com/infinispan/infinispan/releases/tag/16.3.1[Infinispan 16.3.1]
+* https://github.com/redis/jedis/releases/tag/v8.0.2[Jedis 8.0.2]
+* https://github.com/json-path/JsonPath/releases/tag/json-path-3.0.0[Json Path 3.0.0]
+* https://junit.org/junit5/docs/6.1.3/release-notes[JUnit Jupiter 6.1.3]
+* https://downloads.apache.org/kafka/4.4.0/RELEASE_NOTES.html[Kafka 4.4.0]
+* https://github.com/JetBrains/kotlin/releases/tag/v2.4.21[Kotlin 2.4.21]
+* https://github.com/Kotlin/kotlinx.coroutines/releases/tag/1.11.0[Kotlin Coroutines 1.11.0]
+* https://github.com/redis/lettuce/releases/tag/7.8.0.RELEASE[Lettuce 7.8.0.RELEASE]
+* https://github.com/apache/logging-log4j2/releases/tag/rel%2F2.26.1[Log4j2 2.26.1]
+* Logback 1.6.6
+* https://github.com/apache/maven-compiler-plugin/releases/tag/maven-compiler-plugin-3.16.0[Maven Compiler Plugin 3.16.0]
+* https://github.com/apache/maven-dependency-plugin/releases/tag/maven-dependency-plugin-3.11.0[Maven Dependency Plugin 3.11.0]
+* https://github.com/apache/maven-deploy-plugin/releases/tag/maven-deploy-plugin-3.2.0[Maven Deploy Plugin 3.2.0]
+* https://github.com/apache/maven-surefire/releases/tag/surefire-3.6.1[Maven Failsafe Plugin 3.6.1]
+* https://github.com/apache/maven-install-plugin/releases/tag/maven-install-plugin-3.2.0[Maven Install Plugin 3.2.0]
+* https://github.com/apache/maven-invoker-plugin/releases/tag/maven-invoker-plugin-3.10.1[Maven Invoker Plugin 3.10.1]
+* https://github.com/apache/maven-surefire/releases/tag/surefire-3.6.1[Maven Surefire Plugin 3.6.1]
+* https://github.com/mockito/mockito/releases/tag/v5.24.0[Mockito 5.24.0]
+* https://github.com/mongodb/mongo-java-driver/releases/tag/r5.13.0[MongoDB 5.13.0]
+* https://github.com/microsoft/mssql-jdbc/releases/tag/v13.6.2[MSSQL JDBC 13.6.2.jre11]
+* https://github.com/neo4j/neo4j-java-driver/releases/tag/6.3.0[Neo4j Java Driver 6.3.0]
+* https://github.com/open-telemetry/opentelemetry-java/releases/tag/v1.68.0[OpenTelemetry 1.68.0]
+* https://github.com/prometheus/client_java/releases/tag/v1.10.0[Prometheus Client 1.10.0]
+* https://qpid.apache.org/releases/qpid-protonj2-1.4.0/release-notes.html[Qpid ProtonJ2 1.4.0]
+* https://github.com/rabbitmq/rabbitmq-amqp-java-client/releases/tag/v1.7.0[RabbitMQ AMQP Client 1.7.0]
+* https://github.com/rabbitmq/rabbitmq-stream-java-client/releases/tag/v1.12.0[RabbitMQ Stream Client 1.12.0]
+* https://github.com/SeleniumHQ/selenium/releases/tag/selenium-4.51.0[Selenium 4.51.0]
+* https://github.com/SeleniumHQ/htmlunit-driver/releases/tag/4.51.0[Selenium HtmlUnit 4.51.0]
+* SnakeYAML 2.7
+* https://github.com/mojohaus/versions/releases/tag/2.23.0[Versions Maven Plugin 2.23.0]
+* https://github.com/xmlunit/xmlunit/releases/tag/v2.14.0[XmlUnit2 2.14.0]
+
+
+
+=== Miscellaneous
+Apart from the changes listed above, there have also been lots of minor tweaks and improvements including:
+
+* `ApplicationHome` and `ApplicationTemp` expose convenient `java.nio.file.Path` getters.
+* Plugin management for `hibernate-maven-plugin` has been added.
+  If you were providing a version, you can omit it if you are using Maven with `spring-boot-starter-parent`.
+* The timeout to start a JMS connection for health check is now configurable using `management.health.jms.start-timeout`.
+* Graceful shutdown with Jetty uses `GracefulHandler` rather than `StatisticsHandler`.
+* The global timeout can be configured using `RetryPolicySettings`.
+* The tools jar mode now has an `sbom` command to print and export the SBOM packaged in an uber jar or war.
+* `jarmode=tools extract` no longer fails on executable wars with provided-scope libraries.
+* The Maven and Gradle plugins now exclude the application's `META-INF/additional-spring-configuration-metadata.json` from executable jars and wars.
+* Multiple segments are now supported when configuring an additional health endpoint path.
+* Configuring properties other than `include` or `exclude` on the `liveness` and `readiness` health groups no longer drops their default members.
+* The auto-configured Kafka listener can now be configured to await async results when it's stopping.
+  To do so, set `spring.kafka.listener.await-async-results-on-stop` to `true`.
+* Whether Kafka Streams leaves the consumer group on close can be configured using `spring.kafka.streams.leave-group-on-close`.
+* Spring Batch's MongoDB `JobRepository` can now be used with any `PlatformTransactionManager`.
+* Caffeine's async cache mode can be enabled by setting `spring.cache.caffeine.cache-mode` to `async`.
+* Random root passwords are now supported in MariaDB and MySQL Docker Compose integration.
+* `RABBITMQ_DEFAULT_VHOST` is now supported in Docker Compose RabbitMQ integration.
+* Tomcat's `Server` can now be customized using a `TomcatServerCustomizer` that's defined as a bean or registered directly with the web server factory.
+* `null` values, empty objects, and empty arrays in `SPRING_APPLICATION_JSON` are now mapped to empty strings, consistent with YAML.
+* All `@TypeExcludeFilters` annotations on a test class are now picked up, not only the first one.
+* Spring MVC's `ResourceHandlerRegistrationCustomizer` is now public, aligning it with its WebFlux equivalent.
+* WebFlux Cloud Foundry actuator endpoints now include the security error in the response body.
+
+
+
+== Deprecations in Spring Boot 4.2.0
+
+* `RestTemplate` and `TestRestTemplate` support, in favor of `RestClient` and `RestTestClient`.
+* Apache Pulsar support, in favor of https://github.com/apache/pulsar-spring[Apache Pulsar support for Spring].
+* `server.forward-headers-strategy`, in favor of `server.request.header.forwarded.strategy`.
+* `setUseForwardHeaders(boolean)` on the Jetty and Reactor Netty web server factories, in favor of `setForwardedRequestHeaders(ForwardedRequestHeaders)`.
+* `server.tomcat.additional-tld-skip-patterns`, `server.tomcat.redirect-context-root`, and `server.tomcat.use-relative-redirects`, in favor of their `+server.tomcat.servlet.*+` equivalents.
+* `spring.mvc.pathmatch.matching-strategy`, with no replacement, as path matching is no longer configurable.
+* `buildProperties` methods in `KafkaProperties`, in favor of `KafkaConfigBuilder`.
+* `determine...` methods in `RabbitProperties`, with no replacement.
+* AppOptics metrics export support, with no replacement, as AppOptics has been retired.
+* The Maven plugin's `useTestClasspath` parameter, in favor of `testClasspath`.

@@ -1,0 +1,2 @@
+old_group,old_name,new_group,new_name
+com.matera.sca,sca-api-gateway,com.matera.sca.commons,sca-commons-gateway

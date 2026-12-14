@@ -1,0 +1,55 @@
+type: specs.openrewrite.org/v1beta/recipe
+name: matera.openrewrite.recipes.spring.boot3.UpgradeSpringBoot_3_4
+displayName: Migrate to Spring Boot 3.4
+description: >-
+  Migrate applications to the latest Spring Boot 3.4 release. This recipe will modify an application's build files,
+  make changes to deprecated/preferred APIs.
+tags:
+  - spring
+  - boot
+preconditions:
+  - org.openrewrite.Singleton
+recipeList:
+  - org.openrewrite.java.spring.framework.UpgradeSpringFramework_6_2
+  - org.openrewrite.java.spring.cloud2024.UpgradeSpringCloud_2024
+  - org.openrewrite.java.spring.data.UpgradeSpringData_3_4
+  - org.openrewrite.java.spring.security6.UpgradeSpringSecurity_6_4
+  - org.openrewrite.java.spring.boot3.SpringBootProperties_3_4
+  - org.openrewrite.java.dependencies.UpgradeDependencyVersion:
+      groupId: org.springframework.boot
+      artifactId: "*"
+      newVersion: 3.4.x
+      overrideManagedVersion: false
+  - org.openrewrite.java.dependencies.UpgradeDependencyVersion:
+      groupId: org.springframework.boot
+      artifactId: spring-boot-dependencies
+      newVersion: 3.4.x
+      overrideManagedVersion: true
+  - org.openrewrite.maven.UpgradePluginVersion:
+      groupId: org.springframework.boot
+      artifactId: spring-boot-maven-plugin
+      newVersion: 3.4.x
+  - org.openrewrite.java.dependencies.UpgradeDependencyVersion:
+      groupId: org.springframework
+      artifactId: "*"
+      newVersion: 6.2.x
+  - org.openrewrite.maven.UpgradeParentVersion:
+      groupId: org.springframework.boot
+      artifactId: spring-boot-starter-parent
+      newVersion: 3.4.x
+  - org.openrewrite.gradle.plugins.UpgradePluginVersion:
+      pluginIdPattern: org.springframework.boot
+      newVersion: 3.4.x
+  - org.openrewrite.java.dependencies.UpgradeDependencyVersion:
+      groupId: org.springdoc
+      artifactId: "*"
+      newVersion: 2.8.x
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: org.webjars
+      oldArtifactId: webjars-locator-core
+      newGroupId: org.webjars
+      newArtifactId: webjars-locator-lite
+      newVersion: 1.0.x
+  - org.openrewrite.java.spring.boot3.ReplaceRestTemplateBuilderMethods
+  - org.openrewrite.java.spring.boot3.AddValidToNestedConfigProperties
+  - org.openrewrite.java.springdoc.UpgradeSpringDoc_2_8

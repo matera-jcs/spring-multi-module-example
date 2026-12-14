@@ -1,0 +1,50 @@
+type: specs.openrewrite.org/v1beta/recipe
+name: matera.openrewrite.recipes.spring.boot.UpgradeSpringBoot_3_5
+displayName: Migrate to Spring Boot 3.5
+description: >-
+  Migrate applications to the latest Spring Boot 3.5 release. This recipe will modify an application's build files,
+  make changes to deprecated/preferred APIs.
+tags:
+  - spring
+  - boot
+preconditions:
+  - org.openrewrite.Singleton
+recipeList:
+  - org.openrewrite.java.spring.boot3.SpringBootProperties_3_5
+  - org.openrewrite.java.spring.cloud2025.UpgradeSpringCloud_2025
+  - org.openrewrite.java.spring.boot3.UpdatePrometheusPushgateway
+  - org.openrewrite.java.spring.security6.UpgradeSpringSecurity_6_5
+  - org.openrewrite.java.dependencies.UpgradeDependencyVersion:
+      groupId: org.springframework.boot
+      artifactId: "*"
+      newVersion: 3.5.x
+      overrideManagedVersion: false
+  - org.openrewrite.java.dependencies.UpgradeDependencyVersion:
+      groupId: org.springframework.boot
+      artifactId: spring-boot-dependencies
+      newVersion: 3.5.x
+      overrideManagedVersion: true
+  - org.openrewrite.maven.UpgradePluginVersion:
+      groupId: org.springframework.boot
+      artifactId: spring-boot-maven-plugin
+      newVersion: 3.5.x
+  - org.openrewrite.maven.UpgradeParentVersion:
+      groupId: org.springframework.boot
+      artifactId: spring-boot-starter-parent
+      newVersion: 3.5.x
+  - org.openrewrite.gradle.plugins.UpgradePluginVersion:
+      pluginIdPattern: org.springframework.boot
+      newVersion: 3.5.x
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: org.openrewrite.java.spring.boot3.UpdatePrometheusPushgateway
+displayName: Update Prometheus Pushgateway Dependency Coordinates
+description: Update the Prometheus Pushgateway artifact ID for Spring Boot 3.5 compatibility.
+preconditions:
+  - org.openrewrite.Singleton
+recipeList:
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: io.prometheus
+      oldArtifactId: simpleclient_pushgateway
+      newGroupId: io.prometheus
+      newArtifactId: prometheus-metrics-exporter-pushgateway

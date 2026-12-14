@@ -1,0 +1,3 @@
+# custom spring boot recipes
+
+Contém receitas customizadas para a migração de projetos Spring Boot. Em geral essas receitas foram criadas copiando-se a receita original do OpenRewrite para Spring Boot (do projeto https://github.com/openrewrite/rewrite-spring) e removendo aexecução transitiva de migração para versões anteriores do Spring Boot. Essas receitas foram criadas para reduzir o diff gerado pelas conversões das receitas do OpenRewrite, que convertem não só código necessário mas também questões de estilo como smart casts.

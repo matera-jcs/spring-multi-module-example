@@ -1,0 +1,639 @@
+:docs: https://docs.spring.io/spring-boot/3.5
+:reference-docs: {docs}/reference
+:maven-docs: {docs}/maven-plugin
+:gradle-docs: {docs}/gradle-plugin
+:how-to-docs: {docs}/how-to
+:api-docs: {docs}/api
+:configuration-changelog: link:Spring-Boot-3.5-Configuration-Changelog
+
+
+== Upgrading from Spring Boot 3.4
+
+
+
+=== spring-boot-parent
+
+The `spring-boot-parent` module is no longer published.
+It provides dependency management for internal dependencies used, for example, in Spring Boot's own tests.
+If you were using `spring-boot-parent`, replace it with dependency management of your own that meets your application's needs.
+
+
+
+=== Actuator 'heapdump' Endpoint
+
+The `heapdump` actuator endpoint now defaults to `access=NONE`.
+The aims to help reduce the likelihood of a misconfiguration application leaking sensitive information.
+
+If you want to use it, you now need to both expose it, and configure access (_previously, you only needed to expose it_).
+
+To do that, you can use something similar to following configuration:
+
+[source,yaml]
+----
+management:
+  endpoints:
+    web:
+      exposure:
+        include: heapdump
+  endpoint:
+    heapdump:
+      access: unrestricted
+----
+
+
+
+=== Using '.enabled' and Other Boolean Configuration Properties
+
+Supported values for `.enabled` properties have been tightened with this release and are now more consistent.
+Values must now be either `true` or `false`.
+
+Previous versions of Spring Boot would sometimes use conditions that considered any value other than `false` as enabled.
+
+
+
+=== Validation of Profile Naming
+
+Rules for profile naming have been tightened with this release and are now more consistent.
+Profiles can now only contain `-` (dash), `\_` (underscore), letters and digits.
+Additionally, Profiles are not allowed to start or end with `-` or `_`.
+
+NOTE: As of Spring Boot 3.5.1 these restrictions have been relaxed a little to also allow `.`, `+` and `@` characters.
+You can also set `spring.profiles.validate` to `false` to disable validation entirely.
+
+
+
+=== Follow Redirects with TestRestTemplate
+
+The `TestRestTemplate` now uses the same follow redirects settings as the regular `RestTemplate`.
+The `HttpOption.ENABLE_REDIRECTS` option has also been deprecated.
+
+If the new default settings causes issues with your tests, you can use the `TestRestTemplate.withRedirects(...)` method to pick an alternative follow redirects strategy.
+
+
+
+=== Auto-configured TaskExecutor Names
+
+Previously Spring Boot auto-configured a `TaskExecutor` with the `taskExecutor` and `applicationTaskExecutor` bean names.
+As of this release, only the `applicationTaskExecutor` bean name is provided.
+Code that is requesting the auto-configured  `Executor` by name should be adapted to use `applicationTaskExecutor`.
+
+If you relied on this behaviour and cannot change it immediately, the alias can be added using a `BeanFactoryPostProcessor`, as shown in the following example:
+
+[source,java]
+----
+@Configuration
+public class MyConfiguration {
+
+    @Bean
+    static BeanFactoryPostProcessor taskExecutorAliasBeanFactoryPostProcessor() {
+        return (beanFactory) -> beanFactory.registerAlias("applicationTaskExecutor", "taskExecutor");
+    }
+
+}
+----
+
+If you are providing an `AsyncConfigurer` bean to configure the `AsyncUncaughtExceptionHandler` you can use the above or configure the executor explicitly:
+
+[source,java]
+----
+@Configuration
+public class MyConfiguration {
+
+	@Bean
+	AsyncConfigurer yourAsyncConfigurer(BeanFactory beanFactory) {
+		return new AsyncConfigurer() {
+			@Override
+			public Executor getAsyncExecutor() {
+				return beanFactory.getBean(TaskExecutionAutoConfiguration.APPLICATION_TASK_EXECUTOR_BEAN_NAME,
+						Executor.class);
+			}
+
+			@Override
+			public AsyncUncaughtExceptionHandler getAsyncUncaughtExceptionHandler() {
+				// your customization
+			}
+		};
+	}
+
+}
+----
+
+
+
+=== Groovy Template Configuration Properties
+
+The `spring.groovy.template.configuration.*` properties have been deprecated in favor of new and existing `spring.groovy.template.*` properties. See {configuration-changelog}[the configuration changelog] for further details.
+
+
+
+=== Redis
+
+When `spring.data.redis.url` is configured, the Redis database that is used is determined by the URL.
+If the URL does not specify a database, the default of `0` is used.
+The `spring.data.redis.database` property is now ignored when `spring.data.redis.url` is configured, aligning its behavior with the host, port, username, and password properties.
+
+
+
+=== Prometheus Pushgateway
+
+Pushing metrics to a https://github.com/prometheus/pushgateway[Prometheus Pushgateway] now requires `io.prometheus:prometheus-metrics-exporter-pushgateway` instead of `io.prometheus:simpleclient_pushgateway`.
+
+The new client's Pushgateway support may also require a configuration change.
+If you were using `management.prometheus.metrics.export.pushgateway.base-url`, replace it with `management.prometheus.metrics.export.pushgateway.address` and adjust the value to be in the form `host:port`.
+
+Three new properties have been added in support of the new Pushgateway client:
+
+- `management.prometheus.metrics.export.pushgateway.format` 
+- `management.prometheus.metrics.export.pushgateway.scheme`
+- `management.prometheus.metrics.export.pushgateway.token`
+
+Set the `scheme` property to `https` to use SSL when pushing metrics.
+Set the `token` property (instead of the existing `username` and `password` properties) to use token-based authentication.
+Set the `format` property to `text` to push metrics as text rather than using protobuf.
+
+
+
+=== Native Test with Maven
+
+The `nativeTest` profile has been harmonized with `native` to make it friendly for multi-module projects.
+Native test execution will not occur unless the Spring Boot and Native Build tools plugin are defined in the project.
+This is already the case for the `native` profile.
+
+See {maven-docs}/aot.html#aot.processing-tests[the documentation] for more details.
+
+
+
+=== ECS Structured Logging JSON
+
+JSON output for ECS structure logging has been updated to use the nested format.
+This should improve compatibility with the backends that consume the JSON.
+
+See https://github.com/spring-projects/spring-boot/issues/45063 for background.
+
+
+
+=== Apache Pulsar
+The default version of the Apache Pulsar client has been upgraded from 3.3.x to 4.0.x.
+This upgrade was made to align with the Apache Pulsar https://pulsar.apache.org/contribute/release-policy/[release policy].
+3.3.x has now reached end-of-life and 4.0.x is a new LTS release.
+
+
+
+=== Couchbase Capella
+Due to changes in Spring Boot's support for configuring Couchbase to use SSL, Couchbase Capella's embedded certificate will no longer be picked up automatically.
+If you are using Capella and want to trust its embedded certificate, create an SSL bundle with a truststore that references the certificate and configure Couchbase to use it:
+
+[source,yaml]
+----
+spring:
+  ssl:
+    bundle:
+      pem:
+        couchbase-bundle:
+          truststore:
+            # Note that this certificate is fetched from the `com.couchbase.client:code-io` dependency.
+            certificate: classpath:com/couchbase/client/core/env/capella-ca.pem
+  couchbase:
+    env:
+      ssl:
+        bundle: couchbase-bundle
+----
+
+
+
+=== Bean Conditions and Generic Return Types
+
+Bean conditions now consider generics when matching against the return type of a `@Bean` method. For example, consider the following:
+
+[source,java]
+----
+@Bean
+@ConditionalOnMissingBean
+public Converter<String, Integer> converter() {
+     // ...
+}
+----
+
+The condition will match if there are no `Converter<String, Integer>` beans in the context.
+To match against any `Converter` bean, irrespective of its generics, specify the type in the condition annotation:
+
+[source,java]
+----
+@Bean
+@ConditionalOnMissingBean(Converter.class)
+public Converter<String, Integer> converter() {
+     // ...
+}
+----
+
+
+
+=== Deprecations from Spring Boot 3.3
+
+Classes, methods, and properties that were deprecated in Spring Boot 3.3 and marked for removal in 3.5 have been removed in this release. Please ensure that you aren’t calling deprecated methods or otherwise using deprecated functionality before upgrading.
+
+
+
+=== Minimum Requirements Changes
+
+None.
+
+
+
+== New and Noteworthy
+
+TIP: Check {configuration-changelog}[the configuration changelog] for a complete overview of the changes in configuration.
+
+
+
+=== Annotations to Register Filter and Servlet
+
+As an annotation-based alternative to `ServletRegistrationBean` and `FilterRegistrationBean` two new annotations have been added.
+`@ServletRegistration` can be used to register `Servlet`, while `@FilterRegistration` can be used to register `Filter`, as shown in this example:
+
+[source,java]
+----
+@Configuration(proxyBeanMethods = false)
+class MyConfiguration {
+
+    @Bean
+    @FilterRegistration(name = "my-filter", urlPatterns = "/test/*", order = 0)
+    MyFilter myFilter() {
+        return new MyFilter();
+    }
+
+}
+----
+
+Additionally, the behavior of `FilterRegistrationBean` for empty dispatcher types has been adjusted.
+Previously, it was possible to pass an empty `DispatcherType` set into the `setDispatcherTypes` methods, and this empty set would be passed through to the server. Now it's the same behavior as calling `setDispatcherTypes(null)`, which aligns it to the `FilterRegistration` annotation.
+
+
+
+=== Load Properties From Environment Variables
+
+While it was already possible to load a single property from an environment variable, it's now possible to load multiple properties from a single environment variable.
+
+For example, the multi-line environment variable `MY_CONFIGURATION` with this content:
+
+[source]
+----
+my.var1=value1
+my.var2=value2
+----
+
+can now be imported using the `env:` prefix:
+
+[source,properties]
+----
+spring.config.import=env:MY_CONFIGURATION
+----
+
+After this, `my.var1` and `my.var2` are available in the `Environment`.
+
+This feature supports properties and yaml format. For more details, please see {reference-docs}/features/external-config.html#features.external-config.files.env-variables[the documentation].
+
+
+
+=== Customizing Structured Logging Stack Traces
+
+Stack Trace written to structured logs can now be customized to limit their size or print them in a different format.
+You can use the `logging.structured.json.stacktrace.*` properties to configure stack trace output.
+
+For details, see the {reference-docs}/features/logging.html#features.logging.structured.customizing-stack-traces[updated reference documentation].
+
+
+
+
+=== ClientHttpConnector Builder and Configuration Properties
+
+Users of `WebClient` can now use properties for global configuration such as timeouts and redirect settings.
+This feature aligns with the support that we added for blocking clients in Spring Boot 3.4. As a result, some default behavior as changed to be aligned with the blocking clients; for example, follow redirects are now enabled by default.
+
+For details, see {reference-docs}/io/rest-client.html#io.rest-client.webclient.configuration[the update reference documentation].
+
+In addition to the new properties, the new `ClientHttpConnectorBuilder` interface can be used for more complex customizations.
+
+
+
+=== SSL Support for Service Connections
+
+Client side SSL support has been added for selected service connections.
+This is supported for the following service connections:
+
+- Cassandra
+- Couchbase
+- Elasticsearch
+- Kafka
+- MongoDB
+- RabbitMQ
+- Redis
+
+The Testcontainers and Docker Compose integrations have been updated to allow SSL configuration, too.
+For Testcontainers, you can use {reference-docs}/testing/testcontainers.html#testing.testcontainers.service-connections.ssl[new annotations], for Docker Compose you'd use {reference-docs}/features/dev-services.html#features.dev-services.docker-compose.ssl[labels].
+
+
+
+=== Task Decoration for Scheduled Tasks
+
+If a `TaskDecorator` bean is present, it is applied to the auto-configured `taskScheduler` bean.
+It is also applied to the auto-configured `ThreadPoolTaskSchedulerBuilder` and `SimpleAsyncTaskSchedulerBuilder` beans.
+It will be used by any schedulers created using those builders.
+
+
+
+=== AsyncTaskExecutor with Custom Executor
+
+If an `Executor` bean is present, Spring Boot can now be configured to auto-configure an `AsyncTaskExecutor` anyway.
+To do so, set the `spring.task.execution.mode` property to `force`.
+
+When running in this mode, it makes sure that all integrations, including regular `@Async` processing uses the auto-configured executor,
+unless an `AsyncConfigurer` bean is defined.
+
+
+
+=== OpenTelemetry
+
+Spring Boot now supports the `OTEL_RESOURCE_ATTRIBUTES` and `OTEL_SERVICE_NAME` environment variables.
+Resource attributes configured through the configuration property take precedence over those from the environment variables.
+
+Additionally, support for the `service.namespace` resource attribute has been added.
+The value of this attribute is read from the `spring.application.group` configuration property.
+
+Support for the `service.group` resource attribute has been deprecated and will be removed in a future release.
+
+It's now possible to define a custom `BatchSpanProcessor` bean.
+
+The span export can now be configured with newly added properties under the `management.tracing.opentelemetry.export` prefix.
+
+
+
+=== Spring Batch
+
+The `JobParametersConverter` used by Spring Batch can now be customised by defining a bean of that type.
+When no such bean is defined the `DefaultJobParametersConverter` will be used as before.
+
+The new `spring.batch.jdbc.validate-transaction-state` property can be used to control whether transaction state is validated.
+The default behavior is unchanged and transaction state will be validated.
+
+
+
+=== Ignore Properties When Using `spring-boot-configuration-processor`
+
+When using the `spring-boot-configuration-processor`, the `META-INF/additional-spring-configuration-metadata.json` file can now be used to ignore properties:
+
+[source,json]
+----
+{
+  "ignored": {
+    "properties": [
+      {
+        "name": "my.age"
+      }
+    ]
+  }
+}
+----
+
+This removes `my.age` from the generated `spring-configuration-metadata.json` file.
+Additionally, the information that `my.age` has been ignored is also recorded in the generated `spring-configuration-metadata.json` file.
+
+
+
+=== OAuth 2 Client Auto-configuration
+
+OAuth 2 Client auto-configuration now applies in more situations and is more granular.
+
+- `OAuth2ClientAutoConfiguration` configure OAuth 2 client related beans in anything other than a reactive web application.
+- `OAuth2ClientWebSecurityAutoConfiguration` configures OAuth 2 client based web security in a servlet web application.
+- `ReactiveOAuth2ClientAutoConfiguration` configures reactive OAuth 2 client related beans in anything other than a servlet web application.
+- `ReactiveOAuth2ClientWebSecurityAutoConfiguration` configures OAuth 2 client based web security in a reactive web application.
+
+
+
+=== Auto-configuration for Bean Background Initialization
+
+Spring Boot now auto-configures a bean named `bootstrapExecutor` if it's not already there.
+For that to work, there needs to be a bean named `applicationTaskExecutor` in the context, which is the default if you haven't defined a custom `Executor` bean.
+This enables https://docs.spring.io/spring-framework/reference/core/beans/java/composing-configuration-classes.html#beans-java-startup-background[bean background initialization] out of the box.
+
+
+
+=== Redis
+
+Add support for configuring https://github.com/redis/lettuce/wiki/ReadFrom-Settings[`ReadFrom`] using the `spring.data.redis.lettuce.read-from` property.
+
+
+
+=== Liquibase
+The managed version of Liquibase is now 4.31.0.
+Two new Liquibase properties have been added:
+
+- `spring.liquibase.analytics-enabled` – Whether to send product usage data and analytics to Liquibase
+- `spring.liquibase.license-key` – Liquibase Pro license key
+
+Use of the properties requires Liquibase 4.31.0 or later.
+
+
+
+=== Vibur Connection Pool
+Support for configuring a https://github.com/vibur/vibur-dbcp[Vibur DBCP connection pool] using `DataSourceBuilder` has been added.
+Dependency management has also been updated to cover `org.vibur:vibur-dbcp`.
+
+
+
+=== Testcontainers and Docker Compose support for `lldap/lldap` containers
+
+Containers using the `lldap/lldap` image can now be used with Docker Compose and Testcontainers.
+Testcontainers supports this image with `LLdapContainer`.
+
+
+
+=== Cloud Native Buildpacks
+
+
+
+==== Ubuntu Noble
+
+The default builder has been switched to `paketobuildpacks/builder-noble-java-tiny`.
+The resulting image doesn't have a shell or other utilities.
+If you need a shell, you can use `paketobuildpacks/ubuntu-noble-run-base` as the run image.
+
+
+
+==== Docker Config Authentication 
+
+Both the Maven and Gradle plugin will now attempt to use authentication settings from your docker `config.json` file.
+This includes support for executing credential helpers to support things like the MacOS keychain.
+
+
+
+=== Triggering Quartz Jobs From the Actuator
+
+The Quartz Actuator endpoint can now be used to trigger Quartz jobs by sending an HTTP POST to the `/actuator/quartz/jobs/\{groupName}/\{jobName}` URL.
+
+See {docs}/api/rest/actuator/quartz.html#quartz.trigger-job[the updated REST documentation] for an example.
+
+
+
+=== SSL Bundle Metrics
+
+Spring Boot Actuator now publishes metrics for SSL bundles.
+The metric `ssl.chains` counts the number of chains and their status (valid, expired, soon-to-be-expired, not-yet-valid).
+The metric `ssl.chain.expiry` tracks the number of seconds until expiry for each certificate chain.
+
+
+
+=== Mappings Endpoint
+
+The mappings endpoint now includes information about https://docs.spring.io/spring-framework/reference/6.2/web/webmvc-functional.html[WebMvc.fn router functions].
+Consult the {docs}/api/rest/actuator/mappings.html#mappings.retrieving.response-structure-dispatcher-servlets[Actuator REST API documentation] for details of the updated response structure.
+
+
+
+=== Dependency Upgrades
+
+Spring Boot 3.5 moves to new versions of several Spring projects:
+
+- https://github.com/spring-projects/spring-authorization-server/releases/tag/1.5.0[Spring Authorisation Server 1.5.0]
+- https://github.com/spring-projects/spring-data-bom/releases/tag/2025.0.0[Spring Data 2025.0.0]
+- https://github.com/spring-projects/spring-graphql/releases/tag/v1.4.0[Spring GraphQL 1.4.0]
+- https://github.com/spring-projects/spring-hateoas/releases/tag/2.5.0[Spring HATEOAS 2.5.0]
+- https://github.com/spring-projects/spring-integration/releases/tag/v6.5.0[Spring Integration 6.5.0]
+- https://github.com/spring-projects/spring-ldap/releases/tag/3.3.0[Spring LDAP 3.3.0]
+- https://github.com/spring-projects/spring-security/releases/tag/6.5.0[Spring Security 6.5.0]
+- https://github.com/spring-projects/spring-session/releases/tag/3.5.0[Spring Session 3.5.0]
+- https://github.com/spring-projects/spring-ws/releases/tag/v4.1.0[Spring WS 4.1.0]
+
+Numerous third-party dependencies have also been updated, some of the more noteworthy of which are the following:
+
+- https://activemq.apache.org/components/artemis/download/release-notes-2.40.0[Artemis 2.40]
+- https://github.com/assertj/assertj/releases/tag/assertj-build-3.27.3[AssertJ 3.27]
+- https://github.com/awaitility/awaitility/wiki/ReleaseNotes4.3[Awaitility 4.3]
+- https://github.com/openzipkin/brave/releases/tag/6.1.0[Brave 6.1.0]
+- https://github.com/raphw/byte-buddy/releases/tag/byte-buddy-1.17.0[Byte Buddy 1.17]
+- https://github.com/ben-manes/caffeine/releases/tag/v3.2.0[Caffeine 3.2]
+- Cassandra Driver 4.19
+- https://commons.apache.org/proper/commons-codec/changes-report.html#a1.18.0[Commons Codec 1.18]
+- https://commons.apache.org/proper/commons-dbcp/changes-report.html#a2.13.0[Commons DBCP 2.13]
+- https://www.elastic.co/guide/en/elasticsearch/reference/current/release-notes-8.17.0.html[Elasticsearch Client 8.17]
+- https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-engine[Flyway 11.7]
+- https://github.com/graphql-java/graphql-java/releases/tag/v23.1[GraphQL Java 23.1]
+- https://github.com/google/gson/releases/tag/gson-parent-2.13.1[Gson 2.13]
+- https://github.com/hamcrest/JavaHamcrest/releases/tag/v3.0[Hamcrest 3.0]
+- HikariCP 6.3
+- https://github.com/HtmlUnit/htmlunit/releases/tag/4.11.1[HtmlUnit 4.11]
+- https://github.com/influxdata/influxdb-java/releases/tag/influxdb-java-2.25[InfluxDB Java 2.25]
+- https://github.com/FirebirdSQL/jaybird/releases/tag/v6.0.1[Jaybird 6.0]
+- https://junit.org/junit5/docs/5.12.1/release-notes/#release-notes-5.12.2[JUnit Jupiter 5.12]
+- https://downloads.apache.org/kafka/3.9.0/RELEASE_NOTES.html[Kafka 3.9]
+- https://github.com/liquibase/liquibase/releases/tag/v4.31.0[Liquibase 4.31]
+- https://github.com/micrometer-metrics/micrometer/releases/tag/v1.15.0[Micrometer 1.15.0]
+- https://github.com/micrometer-metrics/tracing/releases/tag/v1.5.0[Micrometer Tracing 1.5.0]
+- https://github.com/mockito/mockito/releases/tag/v5.17.0[Mockito 5.17]
+- https://github.com/mongodb/mongo-java-driver/releases/tag/r5.4.0[MongoDB 5.4]
+- https://github.com/microsoft/mssql-jdbc/releases/tag/v12.10.0[MSSQL JDBC 12.10]
+- https://dev.mysql.com/doc/relnotes/connector-j/en/news-9-2-0.html[MySQL 9.2]
+- https://github.com/open-telemetry/opentelemetry-java/releases/tag/v1.49.0[OpenTelemetry 1.49]
+- Oracle Database 23.7.0.25.01
+- https://pulsar.apache.org/release-notes/versioned/pulsar-4.0.4[Pulsar 4.0]
+- https://github.com/apache/pulsar-client-reactive/releases/tag/v0.6.0[Pulsar Reactive 0.6.0]
+- https://github.com/quartz-scheduler/quartz/releases/tag/v2.5.0[Quartz 2.5]
+- https://github.com/asyncer-io/r2dbc-mysql/releases/tag/r2dbc-mysql-1.4.1[R2DBC MySQL 1.4]
+- https://github.com/rabbitmq/rabbitmq-java-client/releases/tag/v5.25.0[Rabbit AMQP Client 5.25]
+- https://github.com/rabbitmq/rabbitmq-stream-java-client/releases/tag/v0.23.0[Rabbit Stream Client 0.23]
+- https://github.com/SeleniumHQ/selenium/releases/tag/selenium-4.31.0[Selenium 4.31]
+- https://github.com/SeleniumHQ/htmlunit-driver/releases/tag/htmlunit-driver-4.30.0[Selenium HtmlUnit 4.30]
+- SnakeYAML 2.4
+- https://github.com/xerial/sqlite-jdbc/releases/tag/3.49.1.0[SQLite JDBC 3.49]
+- https://github.com/testcontainers/testcontainers-java/releases/tag/1.21.0[Testcontainers 1.21]
+- https://github.com/ultraq/thymeleaf-layout-dialect/releases/tag/3.4.0[Thymeleaf Layout Dialect 3.4.0]
+- https://github.com/pingidentity/ldapsdk/releases/tag/7.0.2[UnboundID LDAPSDK 7.0]
+- WebJars Locator Lite 1.1
+- https://github.com/openzipkin/zipkin-reporter-java/releases/tag/3.5.0[Zipkin Reporter 3.5.0]
+
+
+
+=== Miscellaneous
+
+Apart from the changes listed above, there have also been lots of minor tweaks and improvements including:
+
+- The `application_name` property of the Postgres docker container is now configured by default using `spring.application.name`.
+- The auto-configuration for Jackson retains modules that have been added prior to its execution, rather than overwriting them.
+- Tomcat connector's max parameter count can be configured using the `server.tomcat.max-parameter-count` property.
+- Actuator's process info contributor now contains virtual thread information when running on JDK 24 or later.
+- The ECS structured logging format now adds Logback and Log4j's markers in the `tags` field.
+- Spring Boot now installs a Logback `OnErrorConsoleStatusListener` to print error messages during Logback initialization to the console.
+- The 'errors' entry returned from `ErrorAttributes` now includes errors from `MethodValidationResult`.
+Errors may be wrapped to ensure that they can be safely serialised to JSON.
+- Zipkin auto-configuration  now uses `ZipkinHttpClientSender` by default, if the `HttpClient` class is unavailable `URLConnectionSender` is used.
+- A new `@ConditionalOnBooleanProperty` annotation has been introduced.
+- Empty passwords are now supported when using Bitnami's PostgreSQL image with Docker Compose. Set `ALLOW_EMPTY_PASSWORD` in the container's environment to enable the support.
+- The new property `management.server.accesslog.prefix` can now be used to customize the access log prefix for the management server.
+- The AWS Advanced JDBC Wrapper is now auto-detected from `jdbc:aws-wrapper:…` URLs, removing the need to configure `spring.datasource.driver-class-name`.
+- ``ConstraintViolation``s can be adapted to a `MethodValidationResult` by setting the new `spring.validation.method.adapt-constraint-violations` property to `true`
+- If `io.micrometer:micrometer-java21` is on the classpath, a https://docs.micrometer.io/micrometer/reference/reference/jvm.html#_java_21_metrics[`VirtualThreadsMetrics`] bean is now auto-configured.
+- The `java.home` system property is no longer used when running in native image.
+- The new property `spring.jooq.config` can be used to specify an external jOOQ `settings.xml` file or resource.
+- New factory methods have been added to `SslManagerBundle` to create a `SslManagerBundle` from a `TrustManagerFactory` or from a `TrustManager`.
+- The `logging.structured.json.customizer` properties now accepts more than one customizer.
+- A new `spring.r2dbc.pool.acquire-retry` property has been added.
+- `@ConditionalOnBean` and `@ConditionalOnMissingBean` now support generic `@Bean` return types.
+- `@ConditionalOnProperty` and `@ConditionalOnBooleanProperty` are now `@Repeatable`.
+- Some unbindable properties with the prefixes `spring.datasource.dbcp2`, `spring.datasource.hikari`, `spring.datasource.oracleucp` and `spring.datasource.tomcat` have been removed from `spring-configuration-metadata.json`.
+- The new property `spring.mvc.contentnegotiation.default-content-types` can be used to configure default content types with Spring MVC.
+- `EndpointRequest` for both servlet and reactive stacks now supports matching on HTTP method.
+- `SanitizingFunction` now has convenience builder methods. See `SanitizingFunction.sanitizeValue()` for an example.
+- `@ConfigurationPropertiesBinding` annotated `@Bean` methods can now be implemented as lambdas.
+- `ApplicationConversionService` now detected generic types from converter `@Bean` methods.
+- A `CqlOperations` bean is now auto-configured and used internally by `CassandraTemplate`.
+- A `ReactiveCqlOperations` bean is now auto-configured and used internally by `ReactiveCassandraTemplate`.
+- An `ObjectDirectoryMapper` bean is now auto-configured and used internally by `LdapTemplate`.
+- Renamed `management.server.accesslog.prefix` to `management.server.{server}.accesslog.prefix` where `{server}` can be `jetty`, `tomcat` or `undertow`.
+- The `micrometer.observations.annotations.enabled` configuration property was deprecated in 3.2.x in favor of `management.observations.annotations.enabled`. Support for the former has been removed entirely.
+- The property `spring.kafka.listener.auth-exception-retry-interval` has been added to configure the time between retries after authentication exceptions.
+- Logging for Cloud Native Buildpacks integration has been improved.
+- The new property `spring.data.mongodb.protocol` has been added to allow the MongoDB protocol to be customized.
+- Logback and Log4j2 now respect the console charset.
+- The transport-specific configuration properties for GraphQL have been reorganized. `spring.graphql.path` is now `spring.graphql.http.path` and `spring.graphql.sse.timeout` is replaced by `spring.graphql.http.sse.timeout`.
+- Support for Zipkin's `URLConnectionSender` has been removed.
+- Removed the default value of `OtlpMetricsProperties.url`. However, this should lead to no visible changes as Micrometer then provides the default value.
+- The auto-configured `JdbcTemplate` can be further customized using additional configuration properties for `ignoreWarnings`, `skipResultsProcess`, `skipUndeclaredResults`, and `resultsMapCaseInsensitive`.
+- In most cases, a `DataSource` can now be auto-configured without `spring-jdbc` on the classpath. `spring-jdbc` is still required to use an embedded database without a connection pool.
+- The property `server.tomcat.use-apr` now defaults to `never`. If you want to use Tomcat's APR, set the property to `when-available` or `always`.
+- A `PollerMetadataCustomizer` has been added to customize Spring Integration's `PollerMetadata`.
+- Garbage collector information has been added to the actuator process info.
+- Removed the readonly flag from the `BuildImage` Maven mojo to remove Maven warnings.
+- The `SameSite` attribute can be omitted from the session cookie by setting `server.servlet.session.cookie.same-site` or `server.reactive.session.cookie.same-site` to `omitted`.
+- `MeterProvider` beans are now automatically configured on `OtlpHttpLogRecordExporter`, `OtlpHttpSpanExporter`, `OtlpGrpcLogRecordExporter` and `OtlpGrpcSpanExporter`.
+- The `referral` mode for Spring LDAP can be configured with the new `spring.ldap.referral` property.
+- Customizers for `OtlpHttpSpanExporterBuilder` and `OtlpGrpcSpanExporterBuilder` have been added.
+- The new property `spring.kafka.consumer.max-poll-interval` can be used to configure Kafka's maximum delay between poll invocations.
+- `RECORD_COMPONENT` has been removed as a target from `@DefaultValue`, as it wasn't really necessary.
+- The auto-configured `RestClientSsl` bean now builds upon, rather than overwrite, the configuration from `HttpClientProperties`.
+- `RestClientAutoConfiguration` now applies for reactive web applications that are using virtual threads and have a `applicationTaskExecutor` bean.
+- The Auto-configured `OtlpMeterRegistry` now applies any use provided `OtlpMetricsSender` bean.
+- It is now possible to set histogram-flavor and max-buckets per meter registry.
+- Additional properties have been added under `logging.structured.json.context` to allow context data to not be logged, or to be logged in a different location.
+- A new `spring.test.print-condition-evaluation-report` property has been added that can be set to `false` if you don't want the details printed when tests fail.
+
+
+
+== Deprecations in Spring Boot 3.5.0
+
+- `ConditionalOutcome.inverse(...)` has been deprecated for removal since it doesn't generate a useful message
+- Support for SignalFX has been deprecated, following https://github.com/micrometer-metrics/micrometer/issues/5807[the deprecation in Micrometer].
+- `org.springframework.boot.autoconfigure.security.servlet.RequestMatcherProvider` has been deprecated to move it to `org.springframework.boot.actuate.autoconfigure.security.servlet.RequestMatcherProvider`.
+- `org.springframework.boot.autoconfigure.security.oauth2.client.ClientsConfiguredCondition` in favor of `@org.springframework.boot.autoconfigure.security.oauth2.client.ConditionalOnOAuth2ClientRegistrationProperties`.
+- `org.springframework.boot.autoconfigure.security.oauth2.resource.IssuerUriCondition` in favor of `@org.springframework.boot.autoconfigure.security.oauth2.resource.ConditionalOnIssuerLocationJwtDecoder`.
+- `org.springframework.boot.autoconfigure.security.oauth2.resource.KeyValueCondition` in favor of `@org.springframework.boot.autoconfigure.security.oauth2.resource.ConditionalOnPublicKeyJwtDecoder`.
+- `org.springframework.boot.devtools.autoconfigure.OnEnabledDevToolsCondition` in favor of `@org.springframework.boot.devtools.autoconfigure.ConditionalOnEnabledDevTools`.
+- The configuration property `spring.mvc.converters.preferred-json-mapper` has been deprecated. It is replaced by `spring.http.converters.preferred-json-mapper`.
+- The configuration properties `spring.codec.log-request-details` and `spring.codec.max-in-memory-size` have been deprecated. They are replaced by `spring.http.codecs.log-request-details` and `spring.http.codecs.max-in-memory-size` respectively.
+- `org.springframework.boot.autoconfigure.security.oauth2.client.servlet.OAuth2ClientAutoConfiguration` in favor of `org.springframework.boot.autoconfigure.security.oauth2.client.OAuth2ClientAutoConfiguration`.
+- `org.springframework.boot.logging.LoggingSystemProperties.getDefaultCharset()` in favor of `getDefaultConsoleCharset()` or `getDefaultFileCharset()`.
+- `ThreadPoolTaskSchedulerBuilder` multi-parameter based constructor in favor of the default constructor.
+- org.springframework.boot.autoconfigure.condition.ConditionOutcome.inverse(ConditionOutcome)` in favor of creating a new `ConditionOutcome`.
+- `KafkaConnectionDetails...BootstrapServers` methods in favor of using chained method calls.
+- The `ConnectionDetailsFactories` default constructor in favor for a version that accepts a class loader.
+- `OnEnabledDevToolsCondition` in favor of the `@ConditionalOnEnabledDevTools` annotation.
