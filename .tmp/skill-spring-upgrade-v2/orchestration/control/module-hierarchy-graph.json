@@ -1,0 +1,114 @@
+{
+  "project_root": "/workspace/build/1CAD250E4A1F85CB/checkout",
+  "modules": [
+    {
+      "module_id": "com.example:spring-multi-module-example",
+      "group_id": "com.example",
+      "artifact_id": "spring-multi-module-example",
+      "version": "1.0.0-SNAPSHOT",
+      "packaging": "pom",
+      "pom_path": "/workspace/build/1CAD250E4A1F85CB/checkout/pom.xml",
+      "parent_id": "org.springframework.boot:spring-boot-starter-parent",
+      "parent_is_local": false,
+      "child_module_ids": [
+        "com.example:modulo-a",
+        "com.example:modulo-b",
+        "com.example:modulo-c"
+      ],
+      "spring": {
+        "boot_version": "3.2.12",
+        "boot_source": "Versão definida via <parent> para o 'org.springframework.boot:spring-boot-starter-parent'",
+        "framework_version": null,
+        "framework_source": null,
+        "declares_spring_in_pom": true
+      },
+      "java_version": "17"
+    },
+    {
+      "module_id": "com.example:modulo-a",
+      "group_id": "com.example",
+      "artifact_id": "modulo-a",
+      "version": "1.0.0-SNAPSHOT",
+      "packaging": "jar",
+      "pom_path": "/workspace/build/1CAD250E4A1F85CB/checkout/modulo-a/pom.xml",
+      "parent_id": "com.example:spring-multi-module-example",
+      "parent_is_local": true,
+      "child_module_ids": [],
+      "spring": {
+        "boot_version": "3.2.12",
+        "boot_source": "Versão herdada do parent 'com.example:spring-multi-module-example'. 'com.example:spring-multi-module-example' define a versão via <parent> para o 'org.springframework.boot:spring-boot-starter-parent'",
+        "framework_version": null,
+        "framework_source": null,
+        "declares_spring_in_pom": false
+      },
+      "java_version": "17"
+    },
+    {
+      "module_id": "com.example:modulo-b",
+      "group_id": "com.example",
+      "artifact_id": "modulo-b",
+      "version": "1.0.0-SNAPSHOT",
+      "packaging": "jar",
+      "pom_path": "/workspace/build/1CAD250E4A1F85CB/checkout/modulo-b/pom.xml",
+      "parent_id": "com.example:spring-multi-module-example",
+      "parent_is_local": true,
+      "child_module_ids": [],
+      "spring": {
+        "boot_version": "3.2.12",
+        "boot_source": "Versão herdada do parent 'com.example:spring-multi-module-example'. 'com.example:spring-multi-module-example' define a versão via <parent> para o 'org.springframework.boot:spring-boot-starter-parent'",
+        "framework_version": null,
+        "framework_source": null,
+        "declares_spring_in_pom": false
+      },
+      "java_version": "17"
+    },
+    {
+      "module_id": "com.example:modulo-c",
+      "group_id": "com.example",
+      "artifact_id": "modulo-c",
+      "version": "1.0.0-SNAPSHOT",
+      "packaging": "jar",
+      "pom_path": "/workspace/build/1CAD250E4A1F85CB/checkout/modulo-c/pom.xml",
+      "parent_id": "com.example:spring-multi-module-example",
+      "parent_is_local": true,
+      "child_module_ids": [],
+      "spring": {
+        "boot_version": "3.2.12",
+        "boot_source": "Versão herdada do parent 'com.example:spring-multi-module-example'. 'com.example:spring-multi-module-example' define a versão via <parent> para o 'org.springframework.boot:spring-boot-starter-parent'",
+        "framework_version": null,
+        "framework_source": null,
+        "declares_spring_in_pom": false
+      },
+      "java_version": "17"
+    }
+  ],
+  "edges": [
+    {
+      "from_module": "com.example:spring-multi-module-example",
+      "to_module": "com.example:modulo-a",
+      "type": "parent"
+    },
+    {
+      "from_module": "com.example:spring-multi-module-example",
+      "to_module": "com.example:modulo-b",
+      "type": "parent"
+    },
+    {
+      "from_module": "com.example:modulo-a",
+      "to_module": "com.example:modulo-b",
+      "type": "dependency"
+    },
+    {
+      "from_module": "com.example:spring-multi-module-example",
+      "to_module": "com.example:modulo-c",
+      "type": "parent"
+    },
+    {
+      "from_module": "com.example:modulo-b",
+      "to_module": "com.example:modulo-c",
+      "type": "dependency"
+    }
+  ],
+  "cycles": [],
+  "errors": []
+}

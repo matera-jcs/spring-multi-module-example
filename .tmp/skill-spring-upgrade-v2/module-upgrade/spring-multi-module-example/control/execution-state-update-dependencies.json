@@ -1,0 +1,35 @@
+{
+  "started_at": "2026-12-17 14:00:22",
+  "updated_at": "2026-12-17 14:00:51",
+  "input_params": {
+    "spring-boot-target-version": "4.0",
+    "spring-framework-target-version": "7.0",
+    "project-dir": "/workspace/build/1CAD250E4A1F85CB/checkout",
+    "resume": "false",
+    "internal-libs-to-upgrade": "N/A",
+    "external-libs-to-upgrade": "N/A"
+  },
+  "steps": [
+    {
+      "id": "E1",
+      "title": "Execuções: Identificar e classificar as dependências vinculadas ao Spring",
+      "session": "Execuções",
+      "status": "DONE",
+      "completed_at": "2026-12-17 14:00:35"
+    },
+    {
+      "id": "E2",
+      "title": "Execuções: Atualizar dependências internas (Matera)",
+      "session": "Execuções",
+      "status": "DONE",
+      "completed_at": "2026-12-17 14:00:44"
+    },
+    {
+      "id": "E3",
+      "title": "Execuções: Atualizar dependências externas (terceiros)",
+      "session": "Execuções",
+      "status": "DONE",
+      "completed_at": "2026-12-17 14:00:51"
+    }
+  ]
+}

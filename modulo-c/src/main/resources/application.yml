@@ -1,13 +1,16 @@
 modulo-b:
   prefix: Hello
 
-server:
-  error:
-    include-stacktrace: never
-    include-message: never
-    include-binding-errors: never
-
 spring:
   jackson:
-    serialization:
-      write-dates-as-timestamps: false
+    datatype:
+      datetime:
+        write-dates-as-timestamps: false
+
+  web:
+    error:
+      include-binding-errors: never
+
+      include-message: never
+
+      include-stacktrace: never

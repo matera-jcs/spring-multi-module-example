@@ -2,13 +2,13 @@ package com.example.moduloa;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.json.JsonMapper;
 
 class ModuloAJsonSupportTest {
 
-    private final ModuloAJsonSupport jsonSupport = new ModuloAJsonSupport(new ObjectMapper());
+    private final ModuloAJsonSupport jsonSupport = new ModuloAJsonSupport(JsonMapper.builder().build());
 
     @Test
     void serializesMapToJson() {

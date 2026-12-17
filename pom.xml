@@ -7,7 +7,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.2.12</version>
+        <version>4.0.11</version>
         <relativePath/>
     </parent>
 
@@ -26,7 +26,7 @@
     <properties>
         <java.version>17</java.version>
         <!-- NOT managed by the Spring Boot BOM: must be bumped manually when upgrading Boot -->
-        <springdoc.version>2.3.0</springdoc.version>
+        <springdoc.version>3.0.3</springdoc.version>
     </properties>
 
     <dependencyManagement>
