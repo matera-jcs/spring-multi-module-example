@@ -1,0 +1,39 @@
+{
+  "status": "OK",
+  "batches": [
+    [
+      "com.example:spring-multi-module-example"
+    ],
+    [
+      "com.example:modulo-a"
+    ],
+    [
+      "com.example:modulo-b"
+    ],
+    [
+      "com.example:modulo-c"
+    ]
+  ],
+  "execution_order": [
+    {
+      "order_index": 1,
+      "module_id": "com.example:spring-multi-module-example",
+      "batch": 0
+    },
+    {
+      "order_index": 2,
+      "module_id": "com.example:modulo-a",
+      "batch": 1
+    },
+    {
+      "order_index": 3,
+      "module_id": "com.example:modulo-b",
+      "batch": 2
+    },
+    {
+      "order_index": 4,
+      "module_id": "com.example:modulo-c",
+      "batch": 3
+    }
+  ]
+}

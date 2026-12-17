@@ -1,0 +1,81 @@
+[INFO] Scanning for projects...
+[INFO] Downloading from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/org/openrewrite/maven/rewrite-maven-plugin/maven-metadata.xml
+[INFO] Downloaded from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/org/openrewrite/maven/rewrite-maven-plugin/maven-metadata.xml (10 kB at 5.3 kB/s)
+[INFO] 
+[INFO] ------------------------< com.example:modulo-b >------------------------
+[INFO] Building modulo-b 1.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> rewrite:6.46.1:run (default-cli) > process-test-classes @ modulo-b >>>
+[INFO] Downloading from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/org/springframework/boot/spring-boot-starter-validation/4.0.11/spring-boot-starter-validation-4.0.11.pom
+[INFO] Downloaded from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/org/springframework/boot/spring-boot-starter-validation/4.0.11/spring-boot-starter-validation-4.0.11.pom (2.3 kB at 19 kB/s)
+[INFO] Downloading from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/org/springframework/boot/spring-boot-validation/4.0.11/spring-boot-validation-4.0.11.pom
+[INFO] Downloaded from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/org/springframework/boot/spring-boot-validation/4.0.11/spring-boot-validation-4.0.11.pom (2.4 kB at 28 kB/s)
+[INFO] Downloading from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/org/apache/tomcat/embed/tomcat-embed-el/11.0.30/tomcat-embed-el-11.0.30.pom
+[INFO] Downloaded from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/org/apache/tomcat/embed/tomcat-embed-el/11.0.30/tomcat-embed-el-11.0.30.pom (1.5 kB at 41 kB/s)
+[INFO] Downloading from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/org/hibernate/validator/hibernate-validator/9.0.3.Final/hibernate-validator-9.0.3.Final.pom
+[INFO] Downloaded from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/org/hibernate/validator/hibernate-validator/9.0.3.Final/hibernate-validator-9.0.3.Final.pom (5.0 kB at 129 kB/s)
+[INFO] Downloading from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/jakarta/validation/jakarta.validation-api/3.1.1/jakarta.validation-api-3.1.1.pom
+[INFO] Downloaded from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/jakarta/validation/jakarta.validation-api/3.1.1/jakarta.validation-api-3.1.1.pom (11 kB at 323 kB/s)
+[INFO] Downloading from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/org/jboss/logging/jboss-logging/3.6.3.Final/jboss-logging-3.6.3.Final.pom
+[INFO] Downloaded from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/org/jboss/logging/jboss-logging/3.6.3.Final/jboss-logging-3.6.3.Final.pom (23 kB at 629 kB/s)
+[INFO] Downloading from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/org/jboss/jboss-parent/52/jboss-parent-52.pom
+[INFO] Downloaded from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/org/jboss/jboss-parent/52/jboss-parent-52.pom (102 kB at 2.0 MB/s)
+[INFO] Downloading from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/com/fasterxml/classmate/1.7.3/classmate-1.7.3.pom
+[INFO] Downloaded from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/com/fasterxml/classmate/1.7.3/classmate-1.7.3.pom (6.5 kB at 197 kB/s)
+[INFO] Downloading from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/com/fasterxml/oss-parent/74/oss-parent-74.pom
+[INFO] Downloaded from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/com/fasterxml/oss-parent/74/oss-parent-74.pom (24 kB at 707 kB/s)
+[INFO] Downloading from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/org/springframework/boot/spring-boot-starter-validation/4.0.11/spring-boot-starter-validation-4.0.11.jar
+[INFO] Downloaded from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/org/springframework/boot/spring-boot-starter-validation/4.0.11/spring-boot-starter-validation-4.0.11.jar (7.2 kB at 77 kB/s)
+[INFO] Downloading from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/org/springframework/boot/spring-boot-validation/4.0.11/spring-boot-validation-4.0.11.jar
+[INFO] Downloading from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/org/apache/tomcat/embed/tomcat-embed-el/11.0.30/tomcat-embed-el-11.0.30.jar
+[INFO] Downloading from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/org/hibernate/validator/hibernate-validator/9.0.3.Final/hibernate-validator-9.0.3.Final.jar
+[INFO] Downloading from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/jakarta/validation/jakarta.validation-api/3.1.1/jakarta.validation-api-3.1.1.jar
+[INFO] Downloading from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/org/jboss/logging/jboss-logging/3.6.3.Final/jboss-logging-3.6.3.Final.jar
+[INFO] Downloaded from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/org/springframework/boot/spring-boot-validation/4.0.11/spring-boot-validation-4.0.11.jar (18 kB at 180 kB/s)
+[INFO] Downloading from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/com/fasterxml/classmate/1.7.3/classmate-1.7.3.jar
+[INFO] Downloaded from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/org/jboss/logging/jboss-logging/3.6.3.Final/jboss-logging-3.6.3.Final.jar (63 kB at 597 kB/s)
+[INFO] Downloaded from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/jakarta/validation/jakarta.validation-api/3.1.1/jakarta.validation-api-3.1.1.jar (106 kB at 892 kB/s)
+[INFO] Downloaded from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/com/fasterxml/classmate/1.7.3/classmate-1.7.3.jar (68 kB at 517 kB/s)
+[INFO] Downloaded from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/org/hibernate/validator/hibernate-validator/9.0.3.Final/hibernate-validator-9.0.3.Final.jar (1.4 MB at 8.3 MB/s)
+[INFO] Downloaded from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/org/apache/tomcat/embed/tomcat-embed-el/11.0.30/tomcat-embed-el-11.0.30.jar (276 kB at 1.0 MB/s)
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ modulo-b ---
+[INFO] skip non existing resourceDirectory /workspace/build/1CAD250E4A1F85CB/checkout/modulo-b/src/main/resources
+[INFO] skip non existing resourceDirectory /workspace/build/1CAD250E4A1F85CB/checkout/modulo-b/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ modulo-b ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ modulo-b ---
+[INFO] skip non existing resourceDirectory /workspace/build/1CAD250E4A1F85CB/checkout/modulo-b/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ modulo-b ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] <<< rewrite:6.46.1:run (default-cli) < process-test-classes @ modulo-b <<<
+[INFO] 
+[INFO] 
+[INFO] --- rewrite:6.46.1:run (default-cli) @ modulo-b ---
+[INFO] Using active recipe(s) [org.openrewrite.java.spring.boot4.UpgradeSpringBoot_4_0]
+[INFO] Using active styles(s) []
+[INFO] Downloading from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/org/openrewrite/recipe/rewrite-spring/maven-metadata.xml
+[INFO] Downloaded from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/org/openrewrite/recipe/rewrite-spring/maven-metadata.xml (6.1 kB at 3.8 kB/s)
+[INFO] Validating active recipes...
+[INFO] Project [modulo-b] Resolving Poms...
+[INFO] Project [modulo-b] Parsing source files
+[INFO] Running recipe(s)...
+[WARNING] Changes have been made to modulo-b/src/test/java/com/example/modulob/ModuloBServiceTest.java by:
+[WARNING]     org.openrewrite.java.spring.framework.UpgradeSpringFramework_7_0
+[WARNING]         org.openrewrite.java.jackson.UpgradeJackson_2_3
+[WARNING]             org.openrewrite.java.jackson.UpgradeJackson_2_3_PackageChanges
+[WARNING]                 org.openrewrite.java.ChangePackage
+[WARNING] Please review and commit the results.
+[WARNING] Estimate time saved: 10m
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  36.373 s
+[INFO] Finished at: 2026-12-17T14:12:13Z
+[INFO] ------------------------------------------------------------------------

@@ -1,29 +1,27 @@
 package com.example.moduloa;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.stereotype.Component;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.json.JsonMapper;
 
 /**
- * Thin wrapper over Jackson 2 {@link ObjectMapper}.
+ * Thin wrapper over Jackson 3 {@link JsonMapper}.
  * <p>
- * Upgrade hotspot: Spring Boot 4 moves to Jackson 3 (package {@code tools.jackson},
- * unchecked exceptions, {@code JsonMapper}).
+ * Spring Boot 4 uses Jackson 3, whose serialization errors are unchecked.
  */
 @Component
 public class ModuloAJsonSupport {
 
-    private final ObjectMapper objectMapper;
+    private final JsonMapper jsonMapper;
 
-    public ModuloAJsonSupport(ObjectMapper objectMapper) {
-        this.objectMapper = objectMapper;
+    public ModuloAJsonSupport(JsonMapper jsonMapper) {
+        this.jsonMapper = jsonMapper;
     }
 
     public String toJson(Object value) {
         try {
-            return objectMapper.writeValueAsString(value);
-        } catch (JsonProcessingException e) {
-            // Generic message: never leak internals to callers
+            return jsonMapper.writeValueAsString(value);
+        } catch (JacksonException e) {
             throw new IllegalArgumentException("Could not serialize value", e);
         }
     }
