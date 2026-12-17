@@ -1,0 +1,63 @@
+{
+  "started_at": "2026-12-17 17:55:09",
+  "updated_at": "2026-12-17 18:04:43",
+  "input_params": {
+    "spring-boot-source-version": "3.2",
+    "spring-framework-source-version": "N/A",
+    "spring-boot-target-version": "4.2",
+    "spring-framework-target-version": "7.1",
+    "project-dir": "/workspace/build/54B590CD0B4402BC/project/modulo-c",
+    "resume": "false"
+  },
+  "steps": [
+    {
+      "id": "P1",
+      "title": "Preparação: Criar lista com todas as versões do Spring a serem processadas",
+      "session": "Preparação",
+      "status": "DONE",
+      "completed_at": "2026-12-17 17:55:20"
+    },
+    {
+      "id": "E1",
+      "title": "Execuções: Executar receita OpenRewrite do Spring Boot",
+      "session": "Execuções",
+      "status": "DONE",
+      "completed_at": "2026-12-17 17:56:47"
+    },
+    {
+      "id": "E2",
+      "title": "Execuções: Padronizar versões de dependências via BOM do Spring Boot",
+      "session": "Execuções",
+      "status": "DONE",
+      "completed_at": "2026-12-17 17:56:55"
+    },
+    {
+      "id": "E3",
+      "title": "Execuções: Atualizar dependências (internas e externas) vinculadas ao Spring",
+      "session": "Execuções",
+      "status": "DONE",
+      "completed_at": "2026-12-17 17:57:46"
+    },
+    {
+      "id": "E4",
+      "title": "Execuções: Revisar guias oficiais do Spring Boot (Migration Guide e Release Notes)",
+      "session": "Execuções",
+      "status": "DONE",
+      "completed_at": "2026-12-17 18:04:06"
+    },
+    {
+      "id": "E5",
+      "title": "Execuções: Revisar guias oficiais do Spring Framework (Upgrading Guide e Release Notes)",
+      "session": "Execuções",
+      "status": "DONE",
+      "completed_at": "2026-12-17 18:04:13"
+    },
+    {
+      "id": "E6",
+      "title": "Execuções: Garantir compilação, testes e publicação local do módulo",
+      "session": "Execuções",
+      "status": "DONE",
+      "completed_at": "2026-12-17 18:04:43"
+    }
+  ]
+}

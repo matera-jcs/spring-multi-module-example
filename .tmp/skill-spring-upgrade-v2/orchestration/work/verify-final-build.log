@@ -1,0 +1,220 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] spring-multi-module-example                                        [pom]
+[INFO] modulo-a                                                           [jar]
+[INFO] modulo-b                                                           [jar]
+[INFO] modulo-c                                                           [jar]
+[INFO] 
+[INFO] --------------< com.example:spring-multi-module-example >---------------
+[INFO] Building spring-multi-module-example 1.0.0-SNAPSHOT                [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ spring-multi-module-example ---
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ spring-multi-module-example ---
+[INFO] Installing /workspace/build/54B590CD0B4402BC/project/pom.xml to /root/.m2/repository/com/example/spring-multi-module-example/1.0.0-SNAPSHOT/spring-multi-module-example-1.0.0-SNAPSHOT.pom
+[INFO] 
+[INFO] ------------------------< com.example:modulo-a >------------------------
+[INFO] Building modulo-a 1.0.0-SNAPSHOT                                   [2/4]
+[INFO]   from modulo-a/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ modulo-a ---
+[INFO] Deleting /workspace/build/54B590CD0B4402BC/project/modulo-a/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ modulo-a ---
+[INFO] skip non existing resourceDirectory /workspace/build/54B590CD0B4402BC/project/modulo-a/src/main/resources
+[INFO] skip non existing resourceDirectory /workspace/build/54B590CD0B4402BC/project/modulo-a/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ modulo-a ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ modulo-a ---
+[INFO] skip non existing resourceDirectory /workspace/build/54B590CD0B4402BC/project/modulo-a/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ modulo-a ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ modulo-a ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.example.moduloa.ModuloAJsonSupportTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.196 s -- in com.example.moduloa.ModuloAJsonSupportTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ modulo-a ---
+[INFO] Building jar: /workspace/build/54B590CD0B4402BC/project/modulo-a/target/modulo-a-1.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ modulo-a ---
+[INFO] Installing /workspace/build/54B590CD0B4402BC/project/modulo-a/pom.xml to /root/.m2/repository/com/example/modulo-a/1.0.0-SNAPSHOT/modulo-a-1.0.0-SNAPSHOT.pom
+[INFO] Installing /workspace/build/54B590CD0B4402BC/project/modulo-a/target/modulo-a-1.0.0-SNAPSHOT.jar to /root/.m2/repository/com/example/modulo-a/1.0.0-SNAPSHOT/modulo-a-1.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ------------------------< com.example:modulo-b >------------------------
+[INFO] Building modulo-b 1.0.0-SNAPSHOT                                   [3/4]
+[INFO]   from modulo-b/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ modulo-b ---
+[INFO] Deleting /workspace/build/54B590CD0B4402BC/project/modulo-b/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ modulo-b ---
+[INFO] skip non existing resourceDirectory /workspace/build/54B590CD0B4402BC/project/modulo-b/src/main/resources
+[INFO] skip non existing resourceDirectory /workspace/build/54B590CD0B4402BC/project/modulo-b/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ modulo-b ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ modulo-b ---
+[INFO] skip non existing resourceDirectory /workspace/build/54B590CD0B4402BC/project/modulo-b/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ modulo-b ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ modulo-b ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.example.modulob.ModuloBServiceTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.207 s -- in com.example.modulob.ModuloBServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ modulo-b ---
+[INFO] Building jar: /workspace/build/54B590CD0B4402BC/project/modulo-b/target/modulo-b-1.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ modulo-b ---
+[INFO] Installing /workspace/build/54B590CD0B4402BC/project/modulo-b/pom.xml to /root/.m2/repository/com/example/modulo-b/1.0.0-SNAPSHOT/modulo-b-1.0.0-SNAPSHOT.pom
+[INFO] Installing /workspace/build/54B590CD0B4402BC/project/modulo-b/target/modulo-b-1.0.0-SNAPSHOT.jar to /root/.m2/repository/com/example/modulo-b/1.0.0-SNAPSHOT/modulo-b-1.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ------------------------< com.example:modulo-c >------------------------
+[INFO] Building modulo-c 1.0.0-SNAPSHOT                                   [4/4]
+[INFO]   from modulo-c/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ modulo-c ---
+[INFO] Deleting /workspace/build/54B590CD0B4402BC/project/modulo-c/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ modulo-c ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ modulo-c ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 4 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ modulo-c ---
+[INFO] skip non existing resourceDirectory /workspace/build/54B590CD0B4402BC/project/modulo-c/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ modulo-c ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ modulo-c ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.example.moduloc.web.ModuloCControllerTest
+18:06:47.190 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.moduloc.web.ModuloCControllerTest]: ModuloCControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+18:06:47.277 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.moduloc.ModuloCApplication for test class com.example.moduloc.web.ModuloCControllerTest
+18:06:47.279 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.moduloc.web.ModuloCControllerTest]: ModuloCControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+18:06:47.286 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.moduloc.ModuloCApplication for test class com.example.moduloc.web.ModuloCControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v4.0.11)
+
+2026-12-17T18:06:47.569Z  INFO 18682 --- [           main] c.e.moduloc.web.ModuloCControllerTest    : Starting ModuloCControllerTest using Java 17.0.15 with PID 18682 (started by root in /workspace/build/54B590CD0B4402BC/project/modulo-c)
+2026-12-17T18:06:47.570Z  INFO 18682 --- [           main] c.e.moduloc.web.ModuloCControllerTest    : No active profile set, falling back to 1 default profile: "default"
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-17T18:06:48.690Z  INFO 18682 --- [           main] itializeUserDetailsBeanManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-17T18:06:48.938Z  INFO 18682 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-17T18:06:48.938Z  INFO 18682 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-17T18:06:48.939Z  INFO 18682 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-17T18:06:48.958Z  INFO 18682 --- [           main] c.e.moduloc.web.ModuloCControllerTest    : Started ModuloCControllerTest in 1.63 seconds (process running for 2.396)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.113 s -- in com.example.moduloc.web.ModuloCControllerTest
+[INFO] Running com.example.moduloc.ModuloCApplicationTests
+2026-12-17T18:06:49.195Z  INFO 18682 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.moduloc.ModuloCApplicationTests]: ModuloCApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-17T18:06:49.200Z  INFO 18682 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.moduloc.ModuloCApplication for test class com.example.moduloc.ModuloCApplicationTests
+2026-12-17T18:06:49.202Z  INFO 18682 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.moduloc.ModuloCApplicationTests]: ModuloCApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-17T18:06:49.204Z  INFO 18682 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.moduloc.ModuloCApplication for test class com.example.moduloc.ModuloCApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v4.0.11)
+
+2026-12-17T18:06:49.230Z  INFO 18682 --- [           main] c.e.moduloc.ModuloCApplicationTests      : Starting ModuloCApplicationTests using Java 17.0.15 with PID 18682 (started by root in /workspace/build/54B590CD0B4402BC/project/modulo-c)
+2026-12-17T18:06:49.230Z  INFO 18682 --- [           main] c.e.moduloc.ModuloCApplicationTests      : No active profile set, falling back to 1 default profile: "default"
+2026-12-17T18:06:49.584Z  INFO 18682 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-17T18:06:49.594Z  INFO 18682 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-17T18:06:49.595Z  INFO 18682 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2026-12-17T18:06:49.625Z  INFO 18682 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 394 ms
+2026-12-17T18:06:49.759Z  INFO 18682 --- [           main] itializeUserDetailsBeanManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-17T18:06:50.033Z  INFO 18682 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 39727 (http) with context path '/'
+2026-12-17T18:06:50.037Z  INFO 18682 --- [           main] c.e.moduloc.ModuloCApplicationTests      : Started ModuloCApplicationTests in 0.829 seconds (process running for 3.475)
+2026-12-17T18:06:50.038Z  WARN 18682 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-17T18:06:50.038Z  WARN 18682 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-17T18:06:50.116Z  INFO 18682 --- [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-17T18:06:50.116Z  INFO 18682 --- [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-17T18:06:50.117Z  INFO 18682 --- [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-17T18:06:50.248Z  INFO 18682 --- [o-auto-1-exec-1] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 122 ms
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.154 s -- in com.example.moduloc.ModuloCApplicationTests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ modulo-c ---
+[INFO] Building jar: /workspace/build/54B590CD0B4402BC/project/modulo-c/target/modulo-c-1.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:4.0.11:repackage (repackage) @ modulo-c ---
+[INFO] Replacing main artifact /workspace/build/54B590CD0B4402BC/project/modulo-c/target/modulo-c-1.0.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /workspace/build/54B590CD0B4402BC/project/modulo-c/target/modulo-c-1.0.0-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ modulo-c ---
+[INFO] Installing /workspace/build/54B590CD0B4402BC/project/modulo-c/pom.xml to /root/.m2/repository/com/example/modulo-c/1.0.0-SNAPSHOT/modulo-c-1.0.0-SNAPSHOT.pom
+[INFO] Installing /workspace/build/54B590CD0B4402BC/project/modulo-c/target/modulo-c-1.0.0-SNAPSHOT.jar to /root/.m2/repository/com/example/modulo-c/1.0.0-SNAPSHOT/modulo-c-1.0.0-SNAPSHOT.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for spring-multi-module-example 1.0.0-SNAPSHOT:
+[INFO] 
+[INFO] spring-multi-module-example ........................ SUCCESS [  0.126 s]
+[INFO] modulo-a ........................................... SUCCESS [  2.101 s]
+[INFO] modulo-b ........................................... SUCCESS [  1.007 s]
+[INFO] modulo-c ........................................... SUCCESS [  4.819 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.241 s
+[INFO] Finished at: 2026-12-17T18:06:50Z
+[INFO] ------------------------------------------------------------------------

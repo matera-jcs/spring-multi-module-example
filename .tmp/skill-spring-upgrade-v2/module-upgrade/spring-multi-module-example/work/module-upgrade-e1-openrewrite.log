@@ -1,0 +1,45 @@
+[INFO] Scanning for projects...
+[INFO] Downloading from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/org/openrewrite/maven/rewrite-maven-plugin/maven-metadata.xml
+[INFO] Downloaded from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/org/openrewrite/maven/rewrite-maven-plugin/maven-metadata.xml (10 kB at 5.6 kB/s)
+[INFO] 
+[INFO] --------------< com.example:spring-multi-module-example >---------------
+[INFO] Building spring-multi-module-example 1.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] >>> rewrite:6.46.1:run (default-cli) > process-test-classes @ spring-multi-module-example >>>
+[INFO] 
+[INFO] <<< rewrite:6.46.1:run (default-cli) < process-test-classes @ spring-multi-module-example <<<
+[INFO] 
+[INFO] 
+[INFO] --- rewrite:6.46.1:run (default-cli) @ spring-multi-module-example ---
+[INFO] Using active recipe(s) [org.openrewrite.java.spring.boot4.UpgradeSpringBoot_4_0]
+[INFO] Using active styles(s) []
+[INFO] Downloading from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/org/openrewrite/recipe/rewrite-spring/maven-metadata.xml
+[INFO] Downloaded from aws-repository: https://awslnxnxs01.matera.com:8443/repository/matera-all/org/openrewrite/recipe/rewrite-spring/maven-metadata.xml (6.1 kB at 5.9 kB/s)
+[INFO] Validating active recipes...
+[INFO] Project [spring-multi-module-example] Resolving Poms...
+[INFO] Project [spring-multi-module-example] Parsing source files
+[INFO] Running recipe(s)...
+[WARNING] Changes have been made to pom.xml by:
+[WARNING]     org.openrewrite.java.spring.boot3.UpgradeSpringBoot_3_5
+[WARNING]         org.openrewrite.java.spring.boot3.UpgradeSpringBoot_3_4
+[WARNING]             org.openrewrite.java.spring.boot3.UpgradeSpringBoot_3_3
+[WARNING]                 org.openrewrite.java.spring.boot3.UpgradeSpringBoot_3_2
+[WARNING]                     org.openrewrite.java.dependencies.UpgradeDependencyVersion
+[WARNING]                 org.openrewrite.maven.UpgradeParentVersion
+[WARNING]                 org.openrewrite.java.dependencies.UpgradeDependencyVersion
+[WARNING]             org.openrewrite.maven.UpgradeParentVersion
+[WARNING]             org.openrewrite.java.dependencies.UpgradeDependencyVersion
+[WARNING]         org.openrewrite.maven.UpgradeParentVersion
+[WARNING]         org.openrewrite.java.springdoc.UpgradeSpringDoc_3_0
+[WARNING]             org.openrewrite.java.dependencies.UpgradeDependencyVersion
+[WARNING]             org.openrewrite.maven.UpgradeParentVersion: {groupId=org.springframework.boot, artifactId=spring-boot-starter-parent, newVersion=4.0.x}
+[WARNING] Please review and commit the results.
+[WARNING] Estimate time saved: 40m
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  24.045 s
+[INFO] Finished at: 2026-12-17T17:24:29Z
+[INFO] ------------------------------------------------------------------------

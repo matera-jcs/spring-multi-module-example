@@ -1,0 +1,42 @@
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  python3-certifi python3-chardet python3-idna python3-urllib3
+Suggested packages:
+  python3-cryptography python3-openssl python3-socks python-requests-doc
+  python3-brotli
+The following NEW packages will be installed:
+  python3-certifi python3-chardet python3-idna python3-requests
+  python3-urllib3
+0 upgraded, 5 newly installed, 0 to remove and 87 not upgraded.
+Need to get 478 kB of archives.
+After this operation, 2,556 kB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu noble/main amd64 python3-certifi all 2023.11.17-1 [165 kB]
+Get:2 http://archive.ubuntu.com/ubuntu noble/main amd64 python3-chardet all 5.2.0+dfsg-1 [117 kB]
+Get:3 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 python3-idna all 3.6-2ubuntu0.2 [49.7 kB]
+Get:4 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 python3-urllib3 all 2.0.7-1ubuntu0.8 [95.9 kB]
+Get:5 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 python3-requests all 2.31.0+dfsg-1ubuntu1.2 [50.8 kB]
+debconf: delaying package configuration, since apt-utils is not installed
+Fetched 478 kB in 0s (1,677 kB/s)
+Selecting previously unselected package python3-certifi.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 40454 files and directories currently installed.)
+Preparing to unpack .../python3-certifi_2023.11.17-1_all.deb ...
+Unpacking python3-certifi (2023.11.17-1) ...
+Selecting previously unselected package python3-chardet.
+Preparing to unpack .../python3-chardet_5.2.0+dfsg-1_all.deb ...
+Unpacking python3-chardet (5.2.0+dfsg-1) ...
+Selecting previously unselected package python3-idna.
+Preparing to unpack .../python3-idna_3.6-2ubuntu0.2_all.deb ...
+Unpacking python3-idna (3.6-2ubuntu0.2) ...
+Selecting previously unselected package python3-urllib3.
+Preparing to unpack .../python3-urllib3_2.0.7-1ubuntu0.8_all.deb ...
+Unpacking python3-urllib3 (2.0.7-1ubuntu0.8) ...
+Selecting previously unselected package python3-requests.
+Preparing to unpack .../python3-requests_2.31.0+dfsg-1ubuntu1.2_all.deb ...
+Unpacking python3-requests (2.31.0+dfsg-1ubuntu1.2) ...
+Setting up python3-chardet (5.2.0+dfsg-1) ...
+Setting up python3-certifi (2023.11.17-1) ...
+Setting up python3-idna (3.6-2ubuntu0.2) ...
+Setting up python3-urllib3 (2.0.7-1ubuntu0.8) ...
+Setting up python3-requests (2.31.0+dfsg-1ubuntu1.2) ...

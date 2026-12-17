@@ -1,0 +1,81 @@
+{
+  "started_at": "2026-12-17 17:44:50",
+  "updated_at": "2026-12-17 17:53:34",
+  "input_params": {
+    "spring-boot-versions-to-upgrade": "3.3, 3.4, 3.5, 4.0, 4.1, 4.2",
+    "project-dir": "/workspace/build/54B590CD0B4402BC/project/modulo-b",
+    "resume": "false"
+  },
+  "steps": [
+    {
+      "id": "P1",
+      "title": "Preparação: Preparar e injetar as revisões de guias por versão",
+      "session": "Preparação",
+      "status": "DONE",
+      "completed_at": "2026-12-17 17:45:04"
+    },
+    {
+      "id": "E2-v3.3",
+      "title": "Revisão do Release Notes do Spring Boot 3.3",
+      "session": "Execuções",
+      "template": "E2",
+      "status": "DONE",
+      "completed_at": "2026-12-17 17:46:43"
+    },
+    {
+      "id": "E2-v3.4",
+      "title": "Revisão do Release Notes do Spring Boot 3.4",
+      "session": "Execuções",
+      "template": "E2",
+      "status": "DONE",
+      "completed_at": "2026-12-17 17:47:02"
+    },
+    {
+      "id": "E2-v3.5",
+      "title": "Revisão do Release Notes do Spring Boot 3.5",
+      "session": "Execuções",
+      "template": "E2",
+      "status": "DONE",
+      "completed_at": "2026-12-17 17:47:15"
+    },
+    {
+      "id": "E1-v4.0",
+      "title": "Revisão do Migration Guide do Spring Boot 4.0",
+      "session": "Execuções",
+      "template": "E1",
+      "status": "DONE",
+      "completed_at": "2026-12-17 17:51:42"
+    },
+    {
+      "id": "E2-v4.0",
+      "title": "Revisão do Release Notes do Spring Boot 4.0",
+      "session": "Execuções",
+      "template": "E2",
+      "status": "DONE",
+      "completed_at": "2026-12-17 17:51:56"
+    },
+    {
+      "id": "E2-v4.1",
+      "title": "Revisão do Release Notes do Spring Boot 4.1",
+      "session": "Execuções",
+      "template": "E2",
+      "status": "DONE",
+      "completed_at": "2026-12-17 17:52:13"
+    },
+    {
+      "id": "E2-v4.2",
+      "title": "Revisão do Release Notes do Spring Boot 4.2",
+      "session": "Execuções",
+      "template": "E2",
+      "status": "DONE",
+      "completed_at": "2026-12-17 17:52:30"
+    },
+    {
+      "id": "E3",
+      "title": "Execuções: Concluir a revisão de guias",
+      "session": "Execuções",
+      "status": "DONE",
+      "completed_at": "2026-12-17 17:53:34"
+    }
+  ]
+}

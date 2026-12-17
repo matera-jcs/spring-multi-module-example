@@ -13,14 +13,14 @@
     <name>modulo-a</name>
 
     <dependencies>
-        <!-- Brings Jackson 2 (com.fasterxml.jackson) + spring-context -->
+        <!-- Brings Jackson 3 (tools.jackson) + Jackson auto-configuration -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-json</artifactId>
+            <artifactId>spring-boot-starter-jackson</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-test</artifactId>
+            <artifactId>spring-boot-starter-jackson-test</artifactId>
             <scope>test</scope>
         </dependency>
     </dependencies>

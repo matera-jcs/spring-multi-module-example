@@ -1,0 +1,100 @@
+{
+  "started_at": "2026-12-17 17:20:44",
+  "updated_at": "2026-12-17 18:05:34",
+  "input_params": {
+    "spring-boot-target-version": "4.2",
+    "spring-framework-target-version": "7.1",
+    "project-dir": "/workspace/build/54B590CD0B4402BC/project",
+    "resume": "false"
+  },
+  "steps": [
+    {
+      "id": "P1",
+      "title": "Preparação: Validar e normalizar parâmetros de entrada",
+      "session": "Preparação",
+      "status": "DONE",
+      "completed_at": "2026-12-17 17:20:53"
+    },
+    {
+      "id": "P2",
+      "title": "Preparação: Atualizar os arquivos de referências",
+      "session": "Preparação",
+      "status": "DONE",
+      "completed_at": "2026-12-17 17:21:06"
+    },
+    {
+      "id": "P3",
+      "title": "Preparação: Equalizar versões alvo do Spring Boot e Framework",
+      "session": "Preparação",
+      "status": "DONE",
+      "completed_at": "2026-12-17 17:21:15"
+    },
+    {
+      "id": "P4",
+      "title": "Preparação: Escanear árvore de dependências dos módulos e montar ordem de execução",
+      "session": "Preparação",
+      "status": "DONE",
+      "completed_at": "2026-12-17 17:21:34"
+    },
+    {
+      "id": "P5",
+      "title": "Preparação: Injetar etapas de atualização dos módulos",
+      "session": "Preparação",
+      "status": "DONE",
+      "completed_at": "2026-12-17 17:21:45"
+    },
+    {
+      "id": "V1",
+      "title": "Validações: Validar compatibilidade da versão alvo do Spring com a versão do Java",
+      "session": "Validações",
+      "status": "DONE",
+      "completed_at": "2026-12-17 17:21:53"
+    },
+    {
+      "id": "V2",
+      "title": "Validações: Validar se o projeto está compilando e passando nos testes",
+      "session": "Validações",
+      "status": "DONE",
+      "completed_at": "2026-12-17 17:22:30"
+    },
+    {
+      "id": "E1.1",
+      "title": "Atualizar Spring no módulo spring-multi-module-example",
+      "session": "Execuções",
+      "template": "E1",
+      "status": "DONE",
+      "completed_at": "2026-12-17 17:28:10"
+    },
+    {
+      "id": "E1.2",
+      "title": "Atualizar Spring no módulo modulo-a",
+      "session": "Execuções",
+      "template": "E1",
+      "status": "DONE",
+      "completed_at": "2026-12-17 17:42:26"
+    },
+    {
+      "id": "E1.3",
+      "title": "Atualizar Spring no módulo modulo-b",
+      "session": "Execuções",
+      "template": "E1",
+      "status": "DONE",
+      "completed_at": "2026-12-17 17:54:56"
+    },
+    {
+      "id": "E1.4",
+      "title": "Atualizar Spring no módulo modulo-c",
+      "session": "Execuções",
+      "template": "E1",
+      "status": "DONE",
+      "completed_at": "2026-12-17 18:05:10"
+    },
+    {
+      "id": "E2",
+      "title": "Execuções: Garantir compilação, testes e publicação local",
+      "session": "Execuções",
+      "status": "DONE",
+      "completed_at": "2026-12-17 18:05:34"
+    }
+  ]
+}

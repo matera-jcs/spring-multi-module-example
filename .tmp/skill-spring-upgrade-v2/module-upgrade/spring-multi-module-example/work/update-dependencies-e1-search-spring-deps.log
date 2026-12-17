@@ -1,0 +1,14 @@
+[1/3] Coletando declarações do pom.xml e propriedades locais...
+       → 2 dependência(s) com versão explícita para análise
+       ⚠ 2 dependência(s) com versão não resolvível localmente:
+         - com.example:modulo-a (versão: ${project.version})
+         - com.example:modulo-b (versão: ${project.version})
+[2/3] Analisando vínculos com Spring...
+       → org.springframework.boot:spring-boot-starter-parent:4.0.11                   → org.springdoc:springdoc-openapi-starter-webmvc-ui:3.0.3                                                                                               [3/3] 0 dependência(s) com vínculo Spring encontrada(s).
+
+========================================================
+ Dependências declaradas com vínculo com Spring
+========================================================
+
+  (nenhuma dependência com vínculo Spring encontrada)
+
